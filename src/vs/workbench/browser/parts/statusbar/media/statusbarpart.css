@@ -3,14 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== FORGE STATUS BAR STYLING ===== */
+
 .monaco-workbench .part.statusbar {
 	box-sizing: border-box;
 	cursor: default;
 	width: 100%;
-	height: 22px;
-	font-size: 12px;
+	height: 24px; /* Forge: Slightly taller for better proportions */
+	/* Forge: Modern typography */
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-medium);
 	display: flex;
 	overflow: hidden;
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench.monaco-enable-motion .part.statusbar {
@@ -57,11 +67,13 @@
 
 .monaco-workbench .part.statusbar > .items-container > .statusbar-item {
 	display: inline-block;
-	line-height: 22px;
+	line-height: 24px; /* Forge: Match new height */
 	height: 100%;
 	vertical-align: top;
 	max-width: 40vw;
 	font-variant-numeric: tabular-nums;
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-all);
 }
 
 .monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-beak {

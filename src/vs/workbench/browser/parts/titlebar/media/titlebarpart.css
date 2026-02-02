@@ -3,10 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== FORGE TITLE BAR STYLING ===== */
+
 /* Part Element */
 .monaco-workbench .part.titlebar {
 	display: flex;
 	flex-direction: row;
+	/* Forge: Modern typography */
+	font-family: var(--forge-font-display);
+	font-weight: var(--forge-weight-semibold);
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench.mac .part.titlebar {
@@ -113,12 +123,18 @@
 /* Window title text */
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title {
 	flex: 0 1 auto;
-	font-size: 12px;
+	/* Forge: Bold, modern typography */
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-md);
+	font-weight: var(--forge-weight-semibold);
+	letter-spacing: var(--forge-tracking-tight);
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	margin-left: auto;
 	margin-right: auto;
+	/* Forge: Smooth fade-in animation */
+	animation: forge-fade-in var(--forge-duration-normal) var(--forge-ease-out);
 }
 
 .monaco-workbench.web .part.titlebar > .titlebar-container > .titlebar-center > .window-title,
@@ -263,13 +279,24 @@
 	z-index: 2500;
 	flex-shrink: 0;
 	order: 1;
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-transform), var(--forge-transition-opacity);
+	cursor: pointer;
+}
+
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:hover {
+	/* Forge: Subtle scale-up on hover */
+	transform: scale(1.1);
+	filter: drop-shadow(var(--forge-glow-orange));
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
 	background-image: url('../../../../../../../resources/forge-transparent.svg');
 	background-repeat: no-repeat;
 	background-position: center center;
-	background-size: 16px;
+	background-size: 18px; /* Forge: Slightly larger icon */
+	/* Forge: Fade-in animation on load */
+	animation: forge-fade-in var(--forge-duration-normal) var(--forge-ease-out);
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.codicon {

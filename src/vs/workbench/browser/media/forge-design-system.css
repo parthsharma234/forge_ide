@@ -1,0 +1,320 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE Design System - Modern & Bold
+ *  Inspired by Vercel, Linear, and Arc - strong typography, vibrant colors, smooth animations
+ *--------------------------------------------------------------------------------------------*/
+
+/**
+ * FORGE DESIGN TOKENS
+ * Core design system for Forge IDE's visual identity
+ */
+
+:root {
+	/* ===== TYPOGRAPHY SYSTEM ===== */
+
+	/* Font Families */
+	--forge-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+	--forge-font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+	--forge-font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, monospace;
+
+	/* Font Sizes - Type Scale (1.250 - Major Third) */
+	--forge-text-xs: 11px;
+	--forge-text-sm: 12px;
+	--forge-text-base: 13px;
+	--forge-text-md: 14px;
+	--forge-text-lg: 16px;
+	--forge-text-xl: 18px;
+	--forge-text-2xl: 20px;
+	--forge-text-3xl: 24px;
+	--forge-text-4xl: 28px;
+
+	/* Font Weights - Bold & Confident */
+	--forge-weight-normal: 400;
+	--forge-weight-medium: 500;
+	--forge-weight-semibold: 600;
+	--forge-weight-bold: 700;
+	--forge-weight-black: 800;
+
+	/* Letter Spacing - Tighter for headers, normal for body */
+	--forge-tracking-tighter: -0.02em;
+	--forge-tracking-tight: -0.01em;
+	--forge-tracking-normal: 0;
+	--forge-tracking-wide: 0.01em;
+
+	/* Line Heights */
+	--forge-leading-none: 1;
+	--forge-leading-tight: 1.25;
+	--forge-leading-snug: 1.375;
+	--forge-leading-normal: 1.5;
+	--forge-leading-relaxed: 1.625;
+
+	/* ===== COLOR SYSTEM ===== */
+
+	/* Forge Brand Orange - Primary */
+	--forge-orange-50: #fff7ed;
+	--forge-orange-100: #ffedd5;
+	--forge-orange-200: #fed7aa;
+	--forge-orange-300: #fdba74;
+	--forge-orange-400: #fb923c;
+	--forge-orange-500: #FF6B35;  /* Primary brand color */
+	--forge-orange-600: #ea580c;
+	--forge-orange-700: #c2410c;
+	--forge-orange-800: #9a3412;
+	--forge-orange-900: #7c2d12;
+
+	/* Semantic Colors */
+	--forge-primary: var(--forge-orange-500);
+	--forge-primary-hover: var(--forge-orange-600);
+	--forge-primary-active: var(--forge-orange-700);
+
+	/* Accent Colors */
+	--forge-accent-blue: #3b82f6;
+	--forge-accent-purple: #a855f7;
+	--forge-accent-green: #10b981;
+	--forge-accent-yellow: #f59e0b;
+	--forge-accent-red: #ef4444;
+
+	/* Neutral Grays - Modern & High Contrast */
+	--forge-gray-50: #fafafa;
+	--forge-gray-100: #f5f5f5;
+	--forge-gray-200: #e5e5e5;
+	--forge-gray-300: #d4d4d4;
+	--forge-gray-400: #a3a3a3;
+	--forge-gray-500: #737373;
+	--forge-gray-600: #525252;
+	--forge-gray-700: #404040;
+	--forge-gray-800: #262626;
+	--forge-gray-900: #171717;
+
+	/* ===== SPACING SYSTEM ===== */
+
+	/* Confident, generous spacing */
+	--forge-space-1: 4px;
+	--forge-space-2: 8px;
+	--forge-space-3: 12px;
+	--forge-space-4: 16px;
+	--forge-space-5: 20px;
+	--forge-space-6: 24px;
+	--forge-space-8: 32px;
+	--forge-space-10: 40px;
+	--forge-space-12: 48px;
+	--forge-space-16: 64px;
+
+	/* ===== BORDER RADIUS ===== */
+
+	/* Modern, subtle curves */
+	--forge-radius-sm: 4px;
+	--forge-radius-md: 6px;
+	--forge-radius-lg: 8px;
+	--forge-radius-xl: 12px;
+	--forge-radius-2xl: 16px;
+	--forge-radius-full: 9999px;
+
+	/* ===== SHADOWS ===== */
+
+	/* Subtle elevation */
+	--forge-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--forge-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--forge-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+	--forge-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+	/* Glow effects for accent elements */
+	--forge-glow-orange: 0 0 20px rgba(255, 107, 53, 0.3);
+	--forge-glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
+
+	/* ===== ANIMATION SYSTEM ===== */
+
+	/* Timing Functions - Smooth & Natural */
+	--forge-ease-in: cubic-bezier(0.4, 0, 1, 1);
+	--forge-ease-out: cubic-bezier(0, 0, 0.2, 1);
+	--forge-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+	--forge-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+	--forge-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+	/* Duration */
+	--forge-duration-fast: 150ms;
+	--forge-duration-normal: 250ms;
+	--forge-duration-slow: 350ms;
+	--forge-duration-slower: 500ms;
+
+	/* Common Transitions */
+	--forge-transition-colors: color var(--forge-duration-fast) var(--forge-ease-in-out),
+	                           background-color var(--forge-duration-fast) var(--forge-ease-in-out),
+	                           border-color var(--forge-duration-fast) var(--forge-ease-in-out);
+	--forge-transition-transform: transform var(--forge-duration-normal) var(--forge-ease-out);
+	--forge-transition-opacity: opacity var(--forge-duration-normal) var(--forge-ease-in-out);
+	--forge-transition-all: all var(--forge-duration-normal) var(--forge-ease-in-out);
+
+	/* ===== Z-INDEX SYSTEM ===== */
+
+	--forge-z-base: 0;
+	--forge-z-dropdown: 1000;
+	--forge-z-sticky: 1100;
+	--forge-z-overlay: 1200;
+	--forge-z-modal: 1300;
+	--forge-z-popover: 1400;
+	--forge-z-tooltip: 1500;
+}
+
+/**
+ * TYPOGRAPHY CLASSES
+ * Reusable typography utilities
+ */
+
+.forge-text-display {
+	font-family: var(--forge-font-display);
+	font-weight: var(--forge-weight-bold);
+	letter-spacing: var(--forge-tracking-tighter);
+	line-height: var(--forge-leading-tight);
+}
+
+.forge-text-heading {
+	font-family: var(--forge-font-display);
+	font-weight: var(--forge-weight-semibold);
+	letter-spacing: var(--forge-tracking-tight);
+	line-height: var(--forge-leading-snug);
+}
+
+.forge-text-body {
+	font-family: var(--forge-font-text);
+	font-weight: var(--forge-weight-normal);
+	letter-spacing: var(--forge-tracking-normal);
+	line-height: var(--forge-leading-normal);
+}
+
+.forge-text-label {
+	font-family: var(--forge-font-text);
+	font-weight: var(--forge-weight-medium);
+	letter-spacing: var(--forge-tracking-wide);
+	line-height: var(--forge-leading-tight);
+	text-transform: uppercase;
+	font-size: var(--forge-text-xs);
+}
+
+.forge-text-mono {
+	font-family: var(--forge-font-mono);
+	font-weight: var(--forge-weight-normal);
+	letter-spacing: var(--forge-tracking-normal);
+	line-height: var(--forge-leading-relaxed);
+}
+
+/**
+ * ANIMATION UTILITIES
+ * Smooth transitions for interactive elements
+ */
+
+.forge-animate-fade-in {
+	animation: forge-fade-in var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+.forge-animate-slide-up {
+	animation: forge-slide-up var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+.forge-animate-scale-in {
+	animation: forge-scale-in var(--forge-duration-normal) var(--forge-ease-spring);
+}
+
+@keyframes forge-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes forge-slide-up {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes forge-scale-in {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+/**
+ * COMPONENT PATTERNS
+ * Common UI patterns using Forge design language
+ */
+
+.forge-card {
+	background: var(--vscode-editor-background);
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: var(--forge-radius-lg);
+	padding: var(--forge-space-4);
+	transition: var(--forge-transition-all);
+}
+
+.forge-card:hover {
+	border-color: var(--forge-primary);
+	box-shadow: var(--forge-shadow-md);
+}
+
+.forge-button {
+	font-family: var(--forge-font-text);
+	font-weight: var(--forge-weight-medium);
+	font-size: var(--forge-text-sm);
+	padding: var(--forge-space-2) var(--forge-space-4);
+	border-radius: var(--forge-radius-md);
+	transition: var(--forge-transition-all);
+	cursor: pointer;
+}
+
+.forge-button-primary {
+	background: var(--forge-primary);
+	color: white;
+	border: none;
+}
+
+.forge-button-primary:hover {
+	background: var(--forge-primary-hover);
+	transform: translateY(-1px);
+	box-shadow: var(--forge-shadow-md);
+}
+
+.forge-button-primary:active {
+	background: var(--forge-primary-active);
+	transform: translateY(0);
+}
+
+.forge-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--forge-space-1);
+	padding: var(--forge-space-1) var(--forge-space-2);
+	border-radius: var(--forge-radius-full);
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-xs);
+	font-weight: var(--forge-weight-medium);
+	line-height: 1;
+}
+
+.forge-badge-orange {
+	background: var(--forge-orange-100);
+	color: var(--forge-orange-800);
+}
+
+/**
+ * FOCUS STATES
+ * Accessible, beautiful focus indicators
+ */
+
+.forge-focus-ring:focus-visible {
+	outline: 2px solid var(--forge-primary);
+	outline-offset: 2px;
+	border-radius: var(--forge-radius-sm);
+}

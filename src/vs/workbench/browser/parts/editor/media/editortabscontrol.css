@@ -3,10 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-/* Editor Label */
+/* Import Forge Design System */
+@import url('../../../media/forge-design-system.css');
+
+/* ===== FORGE EDITOR TABS STYLING ===== */
 
 .monaco-workbench .part.editor > .content .editor-group-container > .title {
 	cursor: pointer;
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench .part.editor > .content .editor-group-container > .title .title-label,
@@ -22,7 +27,13 @@
 
 .monaco-workbench .part.editor > .content .editor-group-container > .title .title-label a,
 .monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab .tab-label a {
-	font-size: 13px;
+	/* Forge: Modern typography */
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-base);
+	font-weight: var(--forge-weight-medium);
+	letter-spacing: var(--forge-tracking-normal);
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench .part.editor > .content .editor-group-container > .title .monaco-icon-label::before,
