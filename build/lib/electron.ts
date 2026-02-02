@@ -239,7 +239,9 @@ async function main(arch: string = process.arch): Promise<void> {
 	}
 }
 
-if (import.meta.main) {
+// Run main if this file is executed directly
+const isMain = import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('electron.ts');
+if (isMain) {
 	main(process.argv[2]).catch(err => {
 		console.error(err);
 		process.exit(1);

@@ -52,7 +52,9 @@ async function main() {
 	await getBuiltInExtensions();
 }
 
-if (import.meta.main) {
+// Run main if this file is executed directly
+const isMain = import.meta.url === `file:///${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('preLaunch.ts');
+if (isMain) {
 	main().catch(err => {
 		console.error(err);
 		process.exit(1);

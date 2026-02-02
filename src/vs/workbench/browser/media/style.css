@@ -320,3 +320,6 @@ body {
 	outline: 1px dashed var(--vscode-toolbar-hoverOutline);
 	outline-offset: -1px;
 }
+
+/* Forge IDE Custom Icon - Welcome Tab Only */
+/* The forge.svg icon will be used via the icon system, CSS override removed */
