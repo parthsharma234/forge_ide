@@ -310,6 +310,12 @@ import './contrib/relauncher/browser/relauncher.contribution.js';
 // Tasks
 import './contrib/tasks/browser/task.contribution.js';
 
+// Forge State Bar
+import './contrib/forgeStateBar/browser/forgeStateBar.contribution.js';
+
+// Forge Timeline
+import './contrib/forgeTimeline/browser/forgeTimeline.contribution.js';
+
 // Remote
 import './contrib/remote/common/remote.contribution.js';
 import './contrib/remote/browser/remote.contribution.js';

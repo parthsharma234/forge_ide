@@ -1,0 +1,148 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.forge-timeline-view {
+	padding: 10px;
+	overflow-y: auto;
+}
+
+.forge-timeline-content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+/* Empty state */
+.forge-timeline-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px;
+	text-align: center;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-timeline-empty-icon {
+	font-size: 48px;
+	margin-bottom: 16px;
+	opacity: 0.5;
+}
+
+.forge-timeline-empty p {
+	margin: 4px 0;
+}
+
+.forge-timeline-empty p.description {
+	font-size: 12px;
+	opacity: 0.8;
+}
+
+/* Time groups */
+.forge-timeline-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.forge-timeline-group-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 0;
+	font-weight: 600;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-timeline-time-icon {
+	font-size: 12px;
+	opacity: 0.7;
+}
+
+/* Timeline line */
+.forge-timeline-line {
+	position: relative;
+	margin-left: 6px;
+	padding-left: 20px;
+	border-left: 2px solid var(--vscode-widget-border);
+}
+
+/* Timeline entries */
+.forge-timeline-entry {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 8px 0;
+	position: relative;
+	transition: background-color 0.1s ease;
+	border-radius: 4px;
+	margin-left: -8px;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+
+.forge-timeline-entry:hover {
+	background-color: var(--vscode-list-hoverBackground);
+}
+
+/* Timeline dot */
+.forge-timeline-dot {
+	position: absolute;
+	left: -26px;
+	width: 12px;
+	height: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	color: var(--vscode-foreground);
+	background-color: var(--vscode-editor-background);
+	border-radius: 50%;
+	z-index: 1;
+}
+
+/* Entry content */
+.forge-timeline-entry-content {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+
+.forge-timeline-entry-content .file-name {
+	font-weight: 500;
+	color: var(--vscode-foreground);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.forge-timeline-entry-content .action-type {
+	font-size: 11px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-timeline-entry-content .time {
+	font-size: 10px;
+	color: var(--vscode-descriptionForeground);
+	opacity: 0.7;
+	font-variant-numeric: tabular-nums;
+}
+
+/* State-specific styling */
+.forge-timeline-entry[data-type="edit"] .forge-timeline-dot {
+	color: var(--vscode-gitDecoration-modifiedResourceForeground);
+}
+
+.forge-timeline-entry[data-type="save"] .forge-timeline-dot {
+	color: var(--vscode-testing-iconPassed);
+}
+
+.forge-timeline-entry[data-type="close"] .forge-timeline-dot {
+	color: var(--vscode-descriptionForeground);
+}

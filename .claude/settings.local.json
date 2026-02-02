@@ -6,7 +6,8 @@
       "Bash(powershell -Command \"[Convert]::ToBase64String\\([IO.File]::ReadAllBytes\\(''C:\\\\forge_ide\\\\resources\\\\forge-anvil-simple.svg''\\)\\)\")",
       "Bash(npm run compile:*)",
       "Bash(scriptscode.bat)",
-      "Bash(powershell -Command:*)"
+      "Bash(powershell -Command:*)",
+      "Bash(grep:*)"
     ]
   }
 }

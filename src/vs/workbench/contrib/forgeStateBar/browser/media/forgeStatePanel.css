@@ -1,0 +1,158 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.forge-state-panel {
+	padding: 10px;
+	overflow-y: auto;
+}
+
+.forge-state-header h3 {
+	margin: 0 0 15px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--vscode-foreground);
+}
+
+/* Empty state */
+.forge-state-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px;
+	text-align: center;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-state-empty-icon {
+	font-size: 48px;
+	margin-bottom: 16px;
+	opacity: 0.5;
+}
+
+.forge-state-empty p {
+	margin: 4px 0;
+}
+
+.forge-state-empty p.description {
+	font-size: 12px;
+	opacity: 0.8;
+}
+
+/* Task groups */
+.forge-state-group {
+	margin-bottom: 16px;
+}
+
+.forge-state-group-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 0;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	color: var(--vscode-foreground);
+	border-bottom: 1px solid var(--vscode-widget-border);
+	margin-bottom: 8px;
+}
+
+.forge-state-group-icon {
+	font-size: 14px;
+}
+
+.forge-state-group-list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* Task items */
+.forge-state-task-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 8px 10px;
+	background-color: var(--vscode-list-hoverBackground);
+	border-radius: 4px;
+	transition: background-color 0.1s ease;
+}
+
+.forge-state-task-item:hover {
+	background-color: var(--vscode-list-activeSelectionBackground);
+}
+
+.forge-state-task-icon {
+	flex-shrink: 0;
+	font-size: 16px;
+	margin-top: 2px;
+}
+
+.forge-state-task-info {
+	flex-grow: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.forge-state-task-info .name {
+	font-weight: 500;
+	color: var(--vscode-foreground);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.forge-state-task-info .message {
+	font-size: 11px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-state-task-info .elapsed {
+	font-size: 11px;
+	color: var(--vscode-descriptionForeground);
+	font-variant-numeric: tabular-nums;
+}
+
+.forge-state-task-info .progress-text {
+	font-size: 11px;
+	color: var(--vscode-descriptionForeground);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Progress bar */
+.forge-state-progress {
+	height: 4px;
+	background-color: var(--vscode-progressBar-background);
+	border-radius: 2px;
+	overflow: hidden;
+	opacity: 0.3;
+}
+
+.forge-state-progress-bar {
+	height: 100%;
+	background-color: var(--vscode-progressBar-background);
+	border-radius: 2px;
+	transition: width 0.2s ease;
+}
+
+/* State-specific colors */
+.forge-state-group:has(.codicon-sync) .forge-state-group-header {
+	color: var(--vscode-statusBarItem-prominentForeground, var(--vscode-foreground));
+}
+
+.forge-state-group:has(.codicon-warning) .forge-state-group-header {
+	color: var(--vscode-statusBarItem-warningForeground, var(--vscode-editorWarning-foreground));
+}
+
+.forge-state-group:has(.codicon-error) .forge-state-group-header {
+	color: var(--vscode-statusBarItem-errorForeground, var(--vscode-editorError-foreground));
+}
+
+.forge-state-group:has(.codicon-pass) .forge-state-group-header {
+	color: var(--vscode-testing-iconPassed, var(--vscode-foreground));
+}
