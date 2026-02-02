@@ -3,9 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== FORGE PANEL ANIMATIONS ===== */
+
 .monaco-workbench.nopanel .part.panel {
 	display: none !important;
 	visibility: hidden !important;
+}
+
+/* Forge: Slide-in animations for bottom panel */
+.monaco-workbench .part.panel.bottom {
+	animation: forge-slide-in-from-bottom var(--forge-duration-normal) var(--forge-ease-out);
 }
 
 .monaco-workbench .part.panel.bottom .composite.title {
@@ -13,31 +23,82 @@
 	border-top-style: solid;
 }
 
+/* Forge: Keyframe animations for panel positions */
+@keyframes forge-slide-in-from-bottom {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
 .monaco-workbench.nomaineditorarea .part.panel.bottom .composite.title {
 	border-top-width: 0; /* no border when main editor area is hiden */
 }
 
+/* Forge: Slide-in animation for top panel */
 .monaco-workbench .part.panel.top {
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
+	animation: forge-slide-in-from-top var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-in-from-top {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .monaco-workbench.nomaineditorarea .part.panel.top {
 	border-bottom-width: 0; /* no border when main editor area is hiden */
 }
 
+/* Forge: Slide-in animation for right panel */
 .monaco-workbench .part.panel.right {
 	border-left-width: 1px;
 	border-left-style: solid;
+	animation: forge-slide-in-from-right var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-in-from-right {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
 }
 
 .monaco-workbench.nomaineditorarea .part.panel.right {
 	border-left-width: 0; /* no border when main editor area is hiden */
 }
 
+/* Forge: Slide-in animation for left panel */
 .monaco-workbench .part.panel.left {
 	border-right-width: 1px;
 	border-right-style: solid;
+	animation: forge-slide-in-from-left var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-in-from-left {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
 }
 
 .monaco-workbench.nomaineditorarea .part.panel.left {

@@ -3,6 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== FORGE SIDEBAR ANIMATIONS ===== */
+
+/* Forge: Slide-in animation for sidebar */
+.monaco-workbench .part.sidebar {
+	animation: forge-slide-in-from-left var(--forge-duration-normal) var(--forge-ease-out);
+}
+
 .monaco-workbench.nosidebar > .part.sidebar {
 	display: none !important;
 	visibility: hidden !important;
@@ -18,10 +28,17 @@
 
 .monaco-workbench .part.sidebar > .title {
 	background-color: var(--vscode-sideBarTitle-background);
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench .part.sidebar > .title > .title-label h2 {
 	text-transform: uppercase;
+	/* Forge: Modern typography */
+	font-family: var(--forge-font-display);
+	font-weight: var(--forge-weight-semibold);
+	font-size: var(--forge-text-xs);
+	letter-spacing: var(--forge-tracking-wide);
 }
 
 .monaco-workbench .viewlet .collapsible.header .title {

@@ -3,15 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../../browser/media/forge-design-system.css');
+
+/* ===== FORGE STATE PANEL - MODERN & ANIMATED ===== */
+
 .forge-state-panel {
-	padding: 10px;
+	padding: var(--forge-space-4);
 	overflow-y: auto;
+	/* Forge: Fade-in animation */
+	animation: forge-fade-in var(--forge-duration-normal) var(--forge-ease-out);
 }
 
 .forge-state-header h3 {
-	margin: 0 0 15px 0;
-	font-size: 14px;
-	font-weight: 600;
+	margin: 0 0 var(--forge-space-4) 0;
+	/* Forge: Modern, bold typography */
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-md);
+	font-weight: var(--forge-weight-bold);
+	letter-spacing: var(--forge-tracking-tight);
 	color: var(--vscode-foreground);
 }
 
@@ -49,15 +59,19 @@
 .forge-state-group-header {
 	display: flex;
 	align-items: center;
-	gap: 8px;
-	padding: 6px 0;
-	font-weight: 600;
-	font-size: 12px;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-2) 0;
+	/* Forge: Label typography */
+	font-family: var(--forge-font-text);
+	font-weight: var(--forge-weight-bold);
+	font-size: var(--forge-text-xs);
 	text-transform: uppercase;
-	letter-spacing: 0.5px;
+	letter-spacing: var(--forge-tracking-wide);
 	color: var(--vscode-foreground);
-	border-bottom: 1px solid var(--vscode-widget-border);
-	margin-bottom: 8px;
+	border-bottom: 2px solid var(--vscode-widget-border);
+	margin-bottom: var(--forge-space-2);
+	/* Forge: Smooth animations */
+	transition: var(--forge-transition-colors);
 }
 
 .forge-state-group-icon {
@@ -74,15 +88,22 @@
 .forge-state-task-item {
 	display: flex;
 	align-items: flex-start;
-	gap: 10px;
-	padding: 8px 10px;
+	gap: var(--forge-space-3);
+	padding: var(--forge-space-2) var(--forge-space-3);
 	background-color: var(--vscode-list-hoverBackground);
-	border-radius: 4px;
-	transition: background-color 0.1s ease;
+	border-radius: var(--forge-radius-md);
+	/* Forge: Smooth, modern transitions */
+	transition: var(--forge-transition-all);
+	cursor: pointer;
+	/* Forge: Slide-up animation on render */
+	animation: forge-slide-up var(--forge-duration-fast) var(--forge-ease-out);
 }
 
 .forge-state-task-item:hover {
 	background-color: var(--vscode-list-activeSelectionBackground);
+	/* Forge: Subtle lift on hover */
+	transform: translateY(-1px);
+	box-shadow: var(--forge-shadow-sm);
 }
 
 .forge-state-task-icon {
@@ -100,7 +121,10 @@
 }
 
 .forge-state-task-info .name {
-	font-weight: 500;
+	/* Forge: Modern typography */
+	font-family: var(--forge-font-text);
+	font-weight: var(--forge-weight-medium);
+	font-size: var(--forge-text-sm);
 	color: var(--vscode-foreground);
 	white-space: nowrap;
 	overflow: hidden;
