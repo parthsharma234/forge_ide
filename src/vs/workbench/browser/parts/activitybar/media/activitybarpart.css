@@ -3,9 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+@import url('../../media/forge-colors.css');
+
+/* ===== FORGE ACTIVITY BAR STYLING ===== */
+
 .monaco-workbench .part.activitybar {
 	width: 48px;
 	height: 100%;
+	/* Forge: Smooth transitions */
+	transition: var(--forge-transition-colors);
 }
 
 .monaco-workbench .activitybar.bordered::before {

@@ -1,0 +1,279 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE Color Overrides - Orange Brand Identity
+ *  Applies Forge orange brand color to key interactive elements
+ *--------------------------------------------------------------------------------------------*/
+
+/* Import design system for color tokens */
+@import url('forge-design-system.css');
+
+/**
+ * FORGE ORANGE BRAND APPLICATION
+ * Override default blues/grays with Forge orange for brand identity
+ */
+
+/* ===== FOCUS STATES ===== */
+
+/* Global focus rings - use orange instead of blue */
+:focus-visible {
+	outline-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench *:focus {
+	outline-color: var(--forge-primary);
+}
+
+/* ===== BUTTONS & PRIMARY ACTIONS ===== */
+
+/* Primary buttons */
+.monaco-workbench .monaco-button.prominent {
+	background-color: var(--forge-primary) !important;
+	border-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .monaco-button.prominent:hover:not(:disabled) {
+	background-color: var(--forge-primary-hover) !important;
+}
+
+.monaco-workbench .monaco-button.prominent:active:not(:disabled) {
+	background-color: var(--forge-primary-active) !important;
+}
+
+/* ===== PROGRESS BARS ===== */
+
+/* Use orange for all progress indicators */
+.monaco-workbench .monaco-progress-container .progress-bit {
+	background-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .extensions-workbench > .extensions .extension-editor > .body .rating .monaco-progress-container .progress-bit,
+.monaco-workbench .monaco-workbench > .part > .content .monaco-progress-container .progress-bit {
+	background-color: var(--forge-primary) !important;
+}
+
+/* Forge State Bar progress */
+.forge-state-progress-bar {
+	background-color: var(--forge-primary) !important;
+}
+
+/* ===== ACTIVE / SELECTED STATES ===== */
+
+/* Activity bar active indicator */
+.monaco-workbench .part.activitybar > .content :not(.monaco-menu) > .monaco-action-bar .action-item.checked .active-item-indicator:before {
+	border-left-color: var(--forge-primary) !important;
+}
+
+/* Sidebar title active border */
+.monaco-workbench .part.sidebar > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before {
+	border-top-color: var(--forge-primary) !important;
+}
+
+/* Panel active border */
+.monaco-workbench .part.panel > .title > .composite-bar-container > .composite-bar > .monaco-action-bar .action-item.checked:not(:focus) .active-item-indicator:before {
+	border-top-color: var(--forge-primary) !important;
+}
+
+/* Tab active border */
+.monaco-workbench .part.editor > .content .editor-group-container > .title.tabs > .tabs-and-actions-container > .monaco-scrollable-element > .tabs-container > .tab.active {
+	border-bottom-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active::after {
+	background-color: var(--forge-primary) !important;
+}
+
+/* ===== LIST SELECTIONS ===== */
+
+/* Active list selection */
+.monaco-workbench .monaco-list:focus .monaco-list-row.selected,
+.monaco-workbench .monaco-list:focus .monaco-list-row.focused {
+	background-color: rgba(255, 107, 53, 0.15) !important; /* Forge orange with transparency */
+}
+
+.monaco-workbench .monaco-list .monaco-list-row.selected {
+	background-color: rgba(255, 107, 53, 0.1) !important;
+}
+
+/* Tree selections */
+.monaco-workbench .monaco-tree .monaco-tree-rows .monaco-tree-row.selected:not(.highlighted) > .content {
+	background-color: rgba(255, 107, 53, 0.15) !important;
+}
+
+/* ===== SCROLLBARS ===== */
+
+/* Orange scrollbar thumb */
+.monaco-workbench .monaco-scrollable-element > .scrollbar > .slider {
+	background: rgba(255, 107, 53, 0.4) !important;
+}
+
+.monaco-workbench .monaco-scrollable-element > .scrollbar > .slider:hover {
+	background: rgba(255, 107, 53, 0.6) !important;
+}
+
+.monaco-workbench .monaco-scrollable-element > .scrollbar > .slider.active {
+	background: rgba(255, 107, 53, 0.8) !important;
+}
+
+/* ===== LINKS ===== */
+
+/* Use orange for all links */
+.monaco-workbench a,
+.monaco-workbench .monaco-link {
+	color: var(--forge-primary) !important;
+}
+
+.monaco-workbench a:hover,
+.monaco-workbench .monaco-link:hover {
+	color: var(--forge-primary-hover) !important;
+}
+
+/* ===== CHECKBOXES & INPUTS ===== */
+
+/* Checkbox checked state */
+.monaco-workbench .monaco-checkbox.checked .monaco-checkbox-background {
+	background-color: var(--forge-primary) !important;
+	border-color: var(--forge-primary) !important;
+}
+
+/* Input focus border */
+.monaco-workbench .monaco-inputbox.synthetic-focus,
+.monaco-workbench .monaco-inputbox:focus-within {
+	outline-color: var(--forge-primary) !important;
+	border-color: var(--forge-primary) !important;
+}
+
+/* ===== BADGES & COUNTS ===== */
+
+/* Badge backgrounds */
+.monaco-workbench .monaco-count-badge {
+	background-color: var(--forge-primary) !important;
+	color: white !important;
+}
+
+.monaco-workbench .monaco-badge {
+	background-color: var(--forge-primary) !important;
+	color: white !important;
+}
+
+/* ===== NOTIFICATIONS ===== */
+
+/* Info notifications use orange */
+.monaco-workbench .notifications-center .monaco-list-row .notification-list-item-icon .codicon-info,
+.monaco-workbench .notifications-toasts .monaco-list-row .notification-toast-icon .codicon-info {
+	color: var(--forge-primary) !important;
+}
+
+/* ===== QUICK INPUT / COMMAND PALETTE ===== */
+
+/* Highlighted match in quick input */
+.monaco-workbench .quick-input-widget .monaco-highlighted-label .highlight {
+	color: var(--forge-primary) !important;
+	font-weight: var(--forge-weight-semibold);
+}
+
+/* Quick input focus */
+.monaco-workbench .quick-input-widget .quick-input-list .monaco-list-row.focused {
+	background-color: rgba(255, 107, 53, 0.1) !important;
+}
+
+/* ===== EDITOR HIGHLIGHTS ===== */
+
+/* Find match highlight */
+.monaco-editor .findMatch {
+	background-color: rgba(255, 107, 53, 0.3) !important;
+}
+
+.monaco-editor .currentFindMatch {
+	background-color: rgba(255, 107, 53, 0.5) !important;
+}
+
+/* Selection highlight */
+.monaco-editor .focused .selected-text {
+	background-color: rgba(255, 107, 53, 0.15) !important;
+}
+
+/* ===== TITLE BAR & STATUS BAR ACCENTS ===== */
+
+/* Command center hover */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center:HOVER {
+	border-color: var(--forge-primary) !important;
+	box-shadow: 0 0 0 1px var(--forge-primary) !important;
+}
+
+/* Status bar prominence */
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-background-color.prominent {
+	background-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item.has-background-color.prominent:hover {
+	background-color: var(--forge-primary-hover) !important;
+}
+
+/* ===== FORGE COMPONENTS ===== */
+
+/* Forge State Bar - orange for running tasks */
+.forge-state-group:has(.codicon-sync) .forge-state-group-header {
+	color: var(--forge-primary) !important;
+}
+
+.forge-state-task-item:has(.codicon-sync) {
+	border-left: 3px solid var(--forge-primary);
+}
+
+/* Forge Timeline active states */
+.forge-timeline-entry.recent {
+	border-left-color: var(--forge-primary) !important;
+}
+
+/* ===== HOVER STATES WITH ORANGE GLOW ===== */
+
+/* App icon glow (already in titlebar CSS, reinforce here) */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:hover {
+	filter: drop-shadow(0 0 8px var(--forge-primary)) !important;
+}
+
+/* Prominent action buttons glow */
+.monaco-workbench .monaco-button.prominent:hover:not(:disabled) {
+	box-shadow: 0 0 12px rgba(255, 107, 53, 0.4) !important;
+}
+
+/* ===== DEBUG & SPECIAL STATES ===== */
+
+/* Debug toolbar */
+.monaco-workbench .debug-toolbar {
+	background-color: var(--forge-primary) !important;
+}
+
+/* Breakpoint indicators */
+.monaco-editor .debug-breakpoint .codicon {
+	color: var(--forge-primary) !important;
+}
+
+/* ===== SETTINGS UI ===== */
+
+/* Modified settings indicator */
+.monaco-workbench .settings-editor > .settings-body .settings-tree-container .setting-item.is-configured .setting-item-title::before {
+	background-color: var(--forge-primary) !important;
+}
+
+/* ===== WELCOME PAGE ===== */
+
+/* Welcome page links and buttons */
+.monaco-workbench .welcomePage .monaco-button.prominent {
+	background-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .welcomePage a {
+	color: var(--forge-primary) !important;
+}
+
+/* ===== EXTENSIONS ===== */
+
+/* Install button */
+.monaco-workbench .extensions-workbench .extension-list-item .extension-install-button {
+	background-color: var(--forge-primary) !important;
+}
+
+.monaco-workbench .extensions-workbench .extension-list-item .extension-install-button:hover {
+	background-color: var(--forge-primary-hover) !important;
+}
