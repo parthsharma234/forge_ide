@@ -7,15 +7,12 @@ import './media/gettingStarted.css';
 import { localize } from '../../../../nls.js';
 import { EditorInput } from '../../../common/editor/editorInput.js';
 import { URI } from '../../../../base/common/uri.js';
+import { FileAccess } from '../../../../base/common/network.js';
 import { Schemas } from '../../../../base/common/network.js';
 import { IUntypedEditorInput } from '../../../common/editor.js';
 import { IEditorOptions } from '../../../../platform/editor/common/editor.js';
-import { ThemeIcon } from '../../../../base/common/themables.js';
-import { Codicon } from '../../../../base/common/codicons.js';
-import { registerIcon } from '../../../../platform/theme/common/iconRegistry.js';
 
-// Register a custom Forge welcome icon using flame as fallback
-const forgeWelcomeIcon = registerIcon('forge-welcome', Codicon.flame, localize('forgeWelcomeIcon', 'Icon for the Forge IDE Welcome page'));
+const forgeWelcomeIcon = FileAccess.asBrowserUri('resources/forge-transparent.svg');
 
 export const gettingStartedInputTypeId = 'workbench.editors.gettingStartedInput';
 
@@ -87,7 +84,7 @@ export class GettingStartedInput extends EditorInput {
 		return this.walkthroughPageTitle ? localize('walkthroughPageTitle', 'Walkthrough: {0}', this.walkthroughPageTitle) : localize('getStarted', "Welcome");
 	}
 
-	override getIcon(): ThemeIcon {
+	override getIcon(): URI {
 		return forgeWelcomeIcon;
 	}
 
