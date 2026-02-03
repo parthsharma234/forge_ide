@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forge IDE - The Agentic Development Environment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Forge Orange - SHARP ACCENTS ONLY */
+            --orange-500: #FF6B35;
+            --orange-600: #FF7F4D;
+            --orange-700: #E65A2E;
+
+            /* Dark Layers - NO ORANGE TINT */
+            --bg-0: #0A0A0A;
+            --bg-1: #141414;
+            --bg-2: #1F1F1F;
+            --bg-3: #2A2A2A;
+
+            /* Semantic Colors */
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --ai-purple: #8B5CF6;
+
+            /* Typography */
+            --font-display: 'Outfit', -apple-system, sans-serif;
+            --font-mono: 'IBM Plex Mono', 'Cascadia Code', monospace;
+
+            /* Borders & Effects */
+            --border: rgba(255, 255, 255, 0.06);
+            --border-hover: rgba(255, 107, 53, 0.3);
+            --glow-orange: 0 0 20px rgba(255, 107, 53, 0.15);
+            --shadow-heavy: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: var(--font-display);
+            background: var(--bg-0);
+            color: #e5e5e5;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Atmospheric background noise */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Radial gradient accent in top-right */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== LAYOUT STRUCTURE ===== */
+        .forge-layout {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== COMMAND SURFACE (Floating) ===== */
+        .forge-command-surface {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 640px;
+            max-width: calc(100vw - 40px);
+            z-index: 100;
+            animation: slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .command-container {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 0.95));
+            backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow-heavy), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            overflow: hidden;
+        }
+
+        .command-input-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .command-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .command-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--orange-500);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .command-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        .command-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 500;
+        }
+
+        .command-hint {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            background: var(--bg-0);
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            letter-spacing: 0.03em;
+        }
+
+        .command-suggestions {
+            padding: 8px;
+        }
+
+        .command-suggestion {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 2px solid transparent;
+        }
+
+        .command-suggestion:hover {
+            background: var(--bg-2);
+            border-left-color: var(--orange-500);
+            transform: translateX(2px);
+        }
+
+        .suggestion-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            opacity: 0.6;
+        }
+
+        .suggestion-label {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .suggestion-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===== MAIN LAYOUT ===== */
+        .forge-main {
+            display: flex;
+            flex: 1;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        /* ===== CONTEXT RAIL (Left) ===== */
+        .forge-context-rail {
+            width: 260px;
+            background: var(--bg-1);
+            border-right: 1px solid var(--border);
+            padding: 24px 16px;
+            overflow-y: auto;
+            animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .rail-section {
+            margin-bottom: 32px;
+        }
+
+        .rail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .rail-header {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 14px;
+            padding: 0 6px;
+        }
+
+        .rail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 2px solid transparent;
+            margin-bottom: 4px;
+        }
+
+        .rail-item:hover {
+            background: var(--bg-2);
+            border-left-color: var(--orange-500);
+            transform: translateX(2px);
+        }
+
+        .rail-item.active {
+            background: var(--bg-3);
+            border-left-color: var(--orange-500);
+            box-shadow: var(--glow-orange);
+        }
+
+        .rail-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .rail-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .rail-label {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .rail-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .actor-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .actor-avatar.you {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-700));
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .actor-avatar.ai {
+            background: linear-gradient(135deg, var(--ai-purple), #7C3AED);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .actor-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            border: 2px solid var(--bg-1);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .actor-status.working {
+            background: var(--warning);
+            box-shadow: 0 0 8px var(--warning);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ===== PRIMARY CANVAS (Center) ===== */
+        .forge-canvas {
+            flex: 1;
+            background: var(--bg-0);
+            padding: 32px;
+            overflow-y: auto;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .canvas-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .canvas-title {
+            flex: 1;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .canvas-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: transparent;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .canvas-close:hover {
+            background: var(--bg-2);
+            border-color: var(--error);
+        }
+
+        .editor-container {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            min-height: 500px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 1.7;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Code syntax highlighting */
+        .code-line {
+            margin: 4px 0;
+            animation: slideInCode 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .code-line:nth-child(1) { animation-delay: 0.05s; }
+        .code-line:nth-child(2) { animation-delay: 0.10s; }
+        .code-line:nth-child(3) { animation-delay: 0.15s; }
+        .code-line:nth-child(4) { animation-delay: 0.20s; }
+        .code-line:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes slideInCode {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .keyword { color: var(--ai-purple); }
+        .function { color: #3B82F6; }
+        .string { color: var(--success); }
+        .comment { color: rgba(255, 255, 255, 0.4); }
+
+        /* ===== STATE HUD (Right) ===== */
+        .forge-state-hud {
+            width: 300px;
+            background: var(--bg-1);
+            border-left: 1px solid var(--border);
+            padding: 24px 18px;
+            overflow-y: auto;
+            animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hud-card {
+            background: var(--bg-0);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hud-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--glow-orange);
+        }
+
+        .hud-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .hud-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .hud-title {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-1);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 12px var(--success), 0 0 3px var(--success) inset;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .status-text {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--bg-1);
+            border-radius: 6px;
+            margin-top: 6px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .metric-value {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .timeline-progress {
+            height: 8px;
+            background: var(--bg-2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .timeline-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange-500), var(--warning));
+            border-radius: 999px;
+            width: 68%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .timeline-event {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 8px 0;
+        }
+
+        .event-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--orange-500);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .quick-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-700));
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+        }
+
+        .quick-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.35);
+        }
+
+        .quick-action:active {
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-0);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 53, 0.3);
+            border-radius: 999px;
+            border: 2px solid var(--bg-0);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 107, 53, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="forge-layout">
+        <!-- Command Surface -->
+        <div class="forge-command-surface">
+            <div class="command-container">
+                <div class="command-input-area">
+                    <div class="command-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <input type="text" class="command-input" placeholder="Search project, run tasks, deploy..." autofocus>
+                    <span class="command-hint">⌘K</span>
+                </div>
+                <div class="command-suggestions">
+                    <div class="command-suggestion">
+                        <div class="suggestion-icon">⚡</div>
+                        <span class="suggestion-label">Run all tests</span>
+                        <span class="suggestion-meta">⌘T</span>
+                    </div>
+                    <div class="command-suggestion">
+                        <div class="suggestion-icon">🐛</div>
+                        <span class="suggestion-label">Debug current file</span>
+                        <span class="suggestion-meta">⌘D</span>
+                    </div>
+                    <div class="command-suggestion">
+                        <div class="suggestion-icon">🚀</div>
+                        <span class="suggestion-label">Deploy to production</span>
+                        <span class="suggestion-meta">⌘⇧D</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="forge-main">
+            <!-- Context Rail -->
+            <div class="forge-context-rail">
+                <div class="rail-section">
+                    <div class="rail-header">Recent</div>
+                    <div class="rail-item active">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                        </div>
+                        <span class="rail-label">auth.ts</span>
+                        <span class="rail-meta">2m</span>
+                    </div>
+                    <div class="rail-item">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                        </div>
+                        <span class="rail-label">dashboard.tsx</span>
+                        <span class="rail-meta">18m</span>
+                    </div>
+                    <div class="rail-item">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                        </div>
+                        <span class="rail-label">api.js</span>
+                        <span class="rail-meta">1h</span>
+                    </div>
+                </div>
+
+                <div class="rail-section">
+                    <div class="rail-header">Actions</div>
+                    <div class="rail-item">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <span class="rail-label">Run Tests</span>
+                    </div>
+                    <div class="rail-item">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="10 8 16 12 10 16"/></svg>
+                        </div>
+                        <span class="rail-label">Debug</span>
+                    </div>
+                    <div class="rail-item">
+                        <div class="rail-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+                        </div>
+                        <span class="rail-label">Deploy</span>
+                    </div>
+                </div>
+
+                <div class="rail-section">
+                    <div class="rail-header">Actors</div>
+                    <div class="rail-item">
+                        <div class="actor-avatar you">Y</div>
+                        <span class="rail-label">You</span>
+                        <div class="actor-status"></div>
+                    </div>
+                    <div class="rail-item">
+                        <div class="actor-avatar ai">C</div>
+                        <span class="rail-label">Claude</span>
+                        <div class="actor-status working"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary Canvas -->
+            <div class="forge-canvas">
+                <div class="canvas-header">
+                    <span class="canvas-title">src/auth/login.ts</span>
+                    <div class="canvas-close">
+                        <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M18 6L6 18M6 6l12 12"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <div class="code-line"><span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="function">login</span>(credentials) {</div>
+                    <div class="code-line">  <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'/api/auth'</span>, {</div>
+                    <div class="code-line">    method: <span class="string">'POST'</span>,</div>
+                    <div class="code-line">    body: JSON.<span class="function">stringify</span>(credentials)</div>
+                    <div class="code-line">  });</div>
+                    <div class="code-line">  <span class="comment">// Validate and return token</span></div>
+                    <div class="code-line">  <span class="keyword">return</span> response.<span class="function">json</span>();</div>
+                    <div class="code-line">}</div>
+                </div>
+            </div>
+
+            <!-- State HUD -->
+            <div class="forge-state-hud">
+                <div class="hud-card">
+                    <div class="hud-header">
+                        <div class="hud-icon">
+                            <svg viewBox="0 0 24 24" stroke="var(--success)" stroke-width="2" fill="none">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            </svg>
+                        </div>
+                        <span class="hud-title">Build Status</span>
+                    </div>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span class="status-text">Build Passing</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Tests</span>
+                        <span class="metric-value">142 / 142</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Coverage</span>
+                        <span class="metric-value">85%</span>
+                    </div>
+                </div>
+
+                <div class="hud-card">
+                    <div class="hud-header">
+                        <div class="hud-icon">
+                            <svg viewBox="0 0 24 24" stroke="var(--orange-500)" stroke-width="2" fill="none">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <span class="hud-title">Session Timeline</span>
+                    </div>
+                    <div class="timeline-progress">
+                        <div class="timeline-fill"></div>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-dot"></div>
+                        <span>5m ago: Fixed auth bug</span>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-dot"></div>
+                        <span>18m ago: Added tests</span>
+                    </div>
+                    <div class="timeline-event">
+                        <div class="event-dot"></div>
+                        <span>1h ago: Session start</span>
+                    </div>
+                </div>
+
+                <div class="hud-card">
+                    <div class="hud-header">
+                        <div class="hud-icon">
+                            <svg viewBox="0 0 24 24" stroke="var(--ai-purple)" stroke-width="2" fill="none">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <span class="hud-title">Quick Actions</span>
+                    </div>
+                    <button class="quick-action">
+                        <span>Ask Claude</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -84,19 +84,22 @@
 
 /* ===== LIST SELECTIONS ===== */
 
-/* Active list selection */
+/* Active list selection - SUBTLE orange, not full tint */
 .monaco-workbench .monaco-list:focus .monaco-list-row.selected,
 .monaco-workbench .monaco-list:focus .monaco-list-row.focused {
-	background-color: rgba(255, 107, 53, 0.15) !important; /* Forge orange with transparency */
+	background-color: rgba(255, 107, 53, 0.08) !important; /* Much subtler */
+	border-left: 2px solid var(--forge-primary); /* Sharp accent border instead */
 }
 
 .monaco-workbench .monaco-list .monaco-list-row.selected {
-	background-color: rgba(255, 107, 53, 0.1) !important;
+	background-color: rgba(255, 107, 53, 0.05) !important;
+	border-left: 2px solid var(--forge-primary);
 }
 
 /* Tree selections */
 .monaco-workbench .monaco-tree .monaco-tree-rows .monaco-tree-row.selected:not(.highlighted) > .content {
-	background-color: rgba(255, 107, 53, 0.15) !important;
+	background-color: rgba(255, 107, 53, 0.05) !important;
+	border-left: 2px solid var(--forge-primary);
 }
 
 /* ===== SCROLLBARS ===== */

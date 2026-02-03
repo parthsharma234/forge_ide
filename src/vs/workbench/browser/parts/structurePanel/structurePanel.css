@@ -1,0 +1,359 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE - Structure Panel Styling
+ *  Left panel showing workspace structure, branches, and actions
+ *--------------------------------------------------------------------------------------------*/
+
+/* ===== STRUCTURE PANEL CONTAINER ===== */
+
+.forge-structure-panel {
+	width: 100%;
+	height: 100%;
+	background-color: #0D0D0D;
+	border-right: 1px solid rgba(255, 255, 255, 0.06);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ===== HEADER ===== */
+
+.forge-structure-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px 16px 12px 16px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forge-structure-logo {
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+}
+
+.forge-structure-logo img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.forge-structure-title {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #FF6B35;
+	text-transform: uppercase;
+}
+
+/* ===== SECTIONS ===== */
+
+.forge-structure-section {
+	display: flex;
+	flex-direction: column;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forge-structure-section.collapsed .forge-structure-content,
+.forge-structure-section.collapsed .forge-actions-content {
+	display: none;
+}
+
+.forge-section-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 0.15s ease;
+}
+
+.forge-section-header:hover {
+	background-color: rgba(255, 255, 255, 0.03);
+}
+
+.forge-section-arrow {
+	font-size: 10px;
+	color: rgba(255, 255, 255, 0.4);
+	width: 12px;
+	text-align: center;
+}
+
+.forge-section-title {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: rgba(255, 255, 255, 0.6);
+	text-transform: uppercase;
+}
+
+/* ===== STRUCTURE CONTENT ===== */
+
+.forge-structure-content {
+	padding: 8px 12px 16px 12px;
+}
+
+.forge-empty-state {
+	padding: 24px 16px;
+	text-align: center;
+	color: rgba(255, 255, 255, 0.4);
+	font-size: 13px;
+}
+
+/* ===== WORKSPACE CARD ===== */
+
+.forge-workspace-card {
+	background-color: #141414;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 10px;
+	padding: 14px;
+	margin-bottom: 8px;
+}
+
+.forge-workspace-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 12px;
+}
+
+.forge-workspace-icon {
+	width: 32px;
+	height: 32px;
+	background: linear-gradient(135deg, #FF6B35, #E65A2E);
+	border-radius: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.forge-workspace-icon svg {
+	width: 18px;
+	height: 18px;
+	stroke: white;
+}
+
+.forge-workspace-name-container {
+	flex: 1;
+	min-width: 0;
+}
+
+.forge-workspace-name {
+	font-size: 15px;
+	font-weight: 600;
+	color: #ffffff;
+	margin-bottom: 6px;
+	letter-spacing: -0.01em;
+}
+
+/* ===== TECH BADGES ===== */
+
+.forge-tech-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.forge-tech-badge {
+	font-size: 10px;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.7);
+	background-color: rgba(255, 255, 255, 0.08);
+	padding: 3px 8px;
+	border-radius: 4px;
+	letter-spacing: 0.02em;
+}
+
+/* ===== BRANCH INFO ===== */
+
+.forge-branch-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.forge-branch-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.forge-branch-icon svg {
+	width: 100%;
+	height: 100%;
+	stroke: rgba(255, 255, 255, 0.5);
+}
+
+.forge-branch-name {
+	font-size: 12px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.8);
+	flex: 1;
+}
+
+.forge-branch-activity {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.5);
+}
+
+.forge-activity-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: #10B981;
+	box-shadow: 0 0 6px #10B981;
+}
+
+/* ===== ACTIONS ===== */
+
+.forge-actions-content {
+	padding: 8px 12px 16px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.forge-action-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	border-left: 2px solid transparent;
+}
+
+.forge-action-item:hover {
+	background-color: rgba(255, 255, 255, 0.04);
+	border-left-color: #FF6B35;
+}
+
+.forge-action-icon {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+.forge-action-icon svg {
+	width: 100%;
+	height: 100%;
+	stroke: rgba(255, 255, 255, 0.6);
+}
+
+.forge-action-item:hover .forge-action-icon svg {
+	stroke: #FF6B35;
+}
+
+.forge-action-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== DATABASE SECTION ===== */
+
+.forge-database-section {
+	padding: 8px 12px 16px 12px;
+}
+
+.forge-database-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+}
+
+.forge-database-item:hover {
+	background-color: rgba(255, 255, 255, 0.04);
+}
+
+.forge-database-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.forge-database-label {
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== TREE STRUCTURE ===== */
+
+.forge-tree-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 6px 24px;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+	border-left: 2px solid transparent;
+}
+
+.forge-tree-item:hover {
+	background-color: rgba(255, 255, 255, 0.03);
+}
+
+.forge-tree-item.active {
+	background-color: rgba(255, 107, 53, 0.08);
+	border-left-color: #FF6B35;
+}
+
+.forge-tree-indent {
+	width: 16px;
+	flex-shrink: 0;
+}
+
+.forge-tree-arrow {
+	width: 12px;
+	font-size: 10px;
+	color: rgba(255, 255, 255, 0.4);
+	text-align: center;
+	flex-shrink: 0;
+}
+
+.forge-tree-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.forge-tree-label {
+	font-size: 13px;
+	color: rgba(255, 255, 255, 0.85);
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.forge-tree-status {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+.forge-tree-status.modified {
+	background-color: #F59E0B;
+}
+
+.forge-tree-status.added {
+	background-color: #10B981;
+}
+
+.forge-tree-status.deleted {
+	background-color: #EF4444;
+}

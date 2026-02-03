@@ -1,0 +1,193 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE Layout Override
+ *  This creates the Forge 3-column layout on top of VS Code's grid system
+ *--------------------------------------------------------------------------------------------*/
+
+/* ===== HIDE VS CODE DEFAULT PANELS ===== */
+
+/* Hide the activity bar - Forge uses Structure panel instead */
+.monaco-workbench .part.activitybar {
+	display: none !important;
+}
+
+/* Hide the default sidebar - Forge uses Structure panel instead */
+.monaco-workbench .part.sidebar {
+	display: none !important;
+}
+
+/* Hide the default auxiliary bar - Forge uses Artifacts panel instead */
+.monaco-workbench .part.auxiliarybar {
+	display: none !important;
+}
+
+/* Hide the default status bar - Forge uses Action bar instead */
+.monaco-workbench .part.statusbar {
+	display: none !important;
+}
+
+/* Hide the default panel (bottom) - Forge has its own layout */
+.monaco-workbench .part.panel {
+	display: none !important;
+}
+
+/* ===== FORGE LAYOUT STRUCTURE ===== */
+
+/* Main workbench container */
+.monaco-workbench {
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+/* Title bar stays at top */
+.monaco-workbench .part.titlebar {
+	flex-shrink: 0;
+}
+
+/* ===== FORGE THREE-COLUMN LAYOUT ===== */
+
+/* Create the main content area below titlebar */
+.monaco-workbench > .part.editor {
+	flex: 1 !important;
+	display: flex !important;
+	flex-direction: row !important;
+	position: relative !important;
+}
+
+/* ===== FORGE STRUCTURE PANEL (LEFT) ===== */
+
+.monaco-workbench .part.forge-structure-panel {
+	position: fixed !important;
+	left: 0 !important;
+	top: 30px !important; /* Below titlebar */
+	bottom: 56px !important; /* Above action bar */
+	width: 260px !important;
+	z-index: 10 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	background-color: #0D0D0D !important;
+	border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ===== FORGE ARTIFACTS PANEL (RIGHT) ===== */
+
+.monaco-workbench .part.forge-artifacts-panel {
+	position: fixed !important;
+	right: 0 !important;
+	top: 30px !important; /* Below titlebar */
+	bottom: 56px !important; /* Above action bar */
+	width: 280px !important;
+	z-index: 10 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	background-color: #0D0D0D !important;
+	border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ===== FORGE ACTION BAR (BOTTOM) ===== */
+
+.monaco-workbench .part.forge-action-bar {
+	position: fixed !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: 56px !important;
+	z-index: 20 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	background-color: #0A0A0A !important;
+	border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ===== ADJUST EDITOR AREA ===== */
+
+/* Push editor content to account for Forge panels */
+.monaco-workbench .part.editor {
+	margin-left: 260px !important; /* Structure panel width */
+	margin-right: 280px !important; /* Artifacts panel width */
+	margin-bottom: 56px !important; /* Action bar height */
+}
+
+/* Adjust editor area when panels are visible */
+.monaco-workbench .editor-group-container {
+	background-color: #0A0A0A !important;
+}
+
+/* ===== TITLEBAR FORGE BRANDING ===== */
+
+.monaco-workbench .part.titlebar {
+	background-color: #0A0A0A !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ===== GLOBAL FORGE THEME ADJUSTMENTS ===== */
+
+/* Main background */
+.monaco-workbench {
+	background-color: #0A0A0A !important;
+}
+
+/* Editor background */
+.monaco-editor,
+.monaco-editor-background,
+.monaco-editor .margin,
+.monaco-editor .monaco-editor-background {
+	background-color: #0A0A0A !important;
+}
+
+/* Ensure proper layering */
+.monaco-workbench .monaco-grid-view {
+	margin-left: 260px !important;
+	margin-right: 280px !important;
+	margin-bottom: 56px !important;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+
+.monaco-workbench ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+.monaco-workbench ::-webkit-scrollbar-track {
+	background: #0A0A0A;
+}
+
+.monaco-workbench ::-webkit-scrollbar-thumb {
+	background: rgba(255, 107, 53, 0.3);
+	border-radius: 4px;
+}
+
+.monaco-workbench ::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 107, 53, 0.5);
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+
+@media (max-width: 1200px) {
+	.monaco-workbench .part.forge-structure-panel {
+		width: 220px !important;
+	}
+
+	.monaco-workbench .part.forge-artifacts-panel {
+		width: 240px !important;
+	}
+
+	.monaco-workbench .part.editor,
+	.monaco-workbench .monaco-grid-view {
+		margin-left: 220px !important;
+		margin-right: 240px !important;
+	}
+}
+
+@media (max-width: 900px) {
+	.monaco-workbench .part.forge-artifacts-panel {
+		display: none !important;
+	}
+
+	.monaco-workbench .part.editor,
+	.monaco-workbench .monaco-grid-view {
+		margin-right: 0 !important;
+	}
+}

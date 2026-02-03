@@ -16,6 +16,9 @@ import { IWorkbenchContributionsRegistry, Extensions as WorkbenchExtensions } fr
 import { IEditorFactoryRegistry, EditorExtensions } from '../common/editor.js';
 import { getSingletonServiceDescriptors } from '../../platform/instantiation/common/extensions.js';
 import { Position, Parts, IWorkbenchLayoutService, positionToString } from '../services/layout/browser/layoutService.js';
+import { StructurePanelPart } from './parts/structurePanel/structurePanel.js';
+import { ArtifactsPanelPart } from './parts/artifactsPanel/artifactsPanel.js';
+import { ForgeActionBarPart } from './parts/forgeActionBar/forgeActionBar.js';
 import { IStorageService, WillSaveStateReason, StorageScope, StorageTarget } from '../../platform/storage/common/storage.js';
 import { IConfigurationChangeEvent, IConfigurationService } from '../../platform/configuration/common/configuration.js';
 import { IInstantiationService } from '../../platform/instantiation/common/instantiation.js';
@@ -351,7 +354,11 @@ export class Workbench extends Layout {
 			{ id: Parts.EDITOR_PART, role: 'main', classes: ['editor'], options: { restorePreviousState: this.willRestoreEditors() } },
 			{ id: Parts.PANEL_PART, role: 'none', classes: ['panel', 'basepanel', positionToString(this.getPanelPosition())] },
 			{ id: Parts.AUXILIARYBAR_PART, role: 'none', classes: ['auxiliarybar', 'basepanel', this.getSideBarPosition() === Position.LEFT ? 'right' : 'left'] },
-			{ id: Parts.STATUSBAR_PART, role: 'status', classes: ['statusbar'] }
+			{ id: Parts.STATUSBAR_PART, role: 'status', classes: ['statusbar'] },
+			// Forge IDE Custom Parts
+			{ id: Parts.STRUCTURE_PANEL_PART, role: 'complementary', classes: ['forge-structure-panel', 'left'] },
+			{ id: Parts.ARTIFACTS_PANEL_PART, role: 'complementary', classes: ['forge-artifacts-panel', 'right'] },
+			{ id: Parts.FORGE_ACTION_BAR_PART, role: 'toolbar', classes: ['forge-action-bar'] }
 		]) {
 			const partContainer = this.createPart(id, role, classes);
 

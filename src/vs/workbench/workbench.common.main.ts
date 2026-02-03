@@ -47,6 +47,12 @@ import './browser/parts/paneCompositePartService.js';
 import './browser/parts/banner/bannerPart.js';
 import './browser/parts/statusbar/statusbarPart.js';
 
+// Forge IDE Custom Parts
+import './browser/parts/structurePanel/structurePanel.contribution.js';
+import './browser/parts/artifactsPanel/artifactsPanel.contribution.js';
+import './browser/parts/forgeActionBar/forgeActionBar.contribution.js';
+import './browser/parts/forgePartsService.js';
+
 //#endregion
 
 

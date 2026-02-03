@@ -50,15 +50,15 @@
 
 	/* ===== COLOR SYSTEM ===== */
 
-	/* Forge Brand Orange - Primary */
+	/* Forge Brand Orange - Primary (ACCENTS ONLY!) */
 	--forge-orange-50: #fff7ed;
 	--forge-orange-100: #ffedd5;
 	--forge-orange-200: #fed7aa;
 	--forge-orange-300: #fdba74;
 	--forge-orange-400: #fb923c;
-	--forge-orange-500: #FF6B35;  /* Primary brand color */
-	--forge-orange-600: #ea580c;
-	--forge-orange-700: #c2410c;
+	--forge-orange-500: #FF6B35;  /* Primary brand color - USE SPARINGLY */
+	--forge-orange-600: #FF7F4D;  /* Hover state */
+	--forge-orange-700: #E65A2E;  /* Active/pressed */
 	--forge-orange-800: #9a3412;
 	--forge-orange-900: #7c2d12;
 
@@ -66,6 +66,19 @@
 	--forge-primary: var(--forge-orange-500);
 	--forge-primary-hover: var(--forge-orange-600);
 	--forge-primary-active: var(--forge-orange-700);
+
+	/* Background Layers - Dark Mode (NO ORANGE TINT!) */
+	--forge-bg-level-0: #0A0A0A;  /* Canvas background */
+	--forge-bg-level-1: #141414;  /* Card background (subtle lift) */
+	--forge-bg-level-2: #1F1F1F;  /* Hover state */
+	--forge-bg-level-3: #2A2A2A;  /* Active/selected */
+
+	/* Semantic Status Colors */
+	--forge-success: #10B981;    /* Green */
+	--forge-warning: #F59E0B;    /* Amber */
+	--forge-error: #EF4444;      /* Red */
+	--forge-info: #3B82F6;       /* Blue */
+	--forge-ai-purple: #8B5CF6;  /* Purple for AI/Claude */
 
 	/* Accent Colors */
 	--forge-accent-blue: #3b82f6;

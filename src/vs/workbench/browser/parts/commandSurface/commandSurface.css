@@ -1,0 +1,310 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE - Command Surface Styling
+ *  Floating command bar with intent-based search
+ *--------------------------------------------------------------------------------------------*/
+
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== COMMAND SURFACE CONTAINER ===== */
+
+.forge-command-surface {
+	position: fixed;
+	top: var(--forge-space-4);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: var(--forge-z-popover);
+	width: 600px;
+	max-width: calc(100vw - 32px);
+	animation: forge-slide-down var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-down {
+	from {
+		opacity: 0;
+		transform: translateX(-50%) translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0);
+	}
+}
+
+/* ===== COMMAND INPUT ===== */
+
+.forge-command-input-container {
+	background-color: var(--forge-bg-level-1);
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: var(--forge-radius-xl);
+	box-shadow: var(--forge-shadow-xl), 0 0 0 1px rgba(0, 0, 0, 0.05);
+	backdrop-filter: blur(20px);
+	overflow: hidden;
+}
+
+.forge-command-input-wrapper {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-3);
+	padding: var(--forge-space-4);
+}
+
+.forge-command-icon {
+	font-size: 20px;
+	color: var(--forge-primary);
+	flex-shrink: 0;
+}
+
+.forge-command-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-lg);
+	font-weight: var(--forge-weight-medium);
+	color: var(--vscode-foreground);
+	letter-spacing: var(--forge-tracking-tight);
+}
+
+.forge-command-input::placeholder {
+	color: var(--vscode-input-placeholderForeground);
+	font-weight: var(--forge-weight-normal);
+}
+
+.forge-command-kbd {
+	display: flex;
+	gap: var(--forge-space-1);
+	flex-shrink: 0;
+}
+
+.forge-command-kbd-key {
+	font-family: var(--forge-font-mono);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	background-color: var(--forge-bg-level-0);
+	padding: 4px 8px;
+	border-radius: var(--forge-radius-sm);
+	border: 1px solid var(--vscode-widget-border);
+	min-width: 24px;
+	text-align: center;
+}
+
+/* ===== COMMAND RESULTS ===== */
+
+.forge-command-results {
+	max-height: 400px;
+	overflow-y: auto;
+	border-top: 1px solid var(--vscode-widget-border);
+}
+
+.forge-command-result-group {
+	padding: var(--forge-space-2) 0;
+	border-bottom: 1px solid var(--vscode-widget-border);
+}
+
+.forge-command-result-group:last-child {
+	border-bottom: none;
+}
+
+.forge-command-result-group-header {
+	padding: var(--forge-space-2) var(--forge-space-4);
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-xs);
+	font-weight: var(--forge-weight-bold);
+	text-transform: uppercase;
+	letter-spacing: var(--forge-tracking-wide);
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-command-result-item {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-3);
+	padding: var(--forge-space-3) var(--forge-space-4);
+	cursor: pointer;
+	transition: var(--forge-transition-all);
+	border-left: 2px solid transparent;
+}
+
+.forge-command-result-item:hover {
+	background-color: var(--forge-bg-level-2);
+	border-left-color: var(--forge-primary);
+}
+
+.forge-command-result-item.selected {
+	background-color: var(--forge-bg-level-3);
+	border-left-color: var(--forge-primary);
+}
+
+.forge-command-result-icon {
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--forge-radius-sm);
+	font-size: 16px;
+	color: var(--forge-primary);
+	background-color: rgba(255, 107, 53, 0.1);
+}
+
+.forge-command-result-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.forge-command-result-title {
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	color: var(--vscode-foreground);
+	margin-bottom: 2px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.forge-command-result-description {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.forge-command-result-meta {
+	display: flex;
+	gap: var(--forge-space-2);
+	flex-shrink: 0;
+}
+
+.forge-command-result-badge {
+	font-size: var(--forge-text-xs);
+	padding: 2px 8px;
+	border-radius: var(--forge-radius-full);
+	background-color: rgba(255, 107, 53, 0.1);
+	color: var(--forge-primary);
+	font-weight: var(--forge-weight-medium);
+}
+
+.forge-command-result-shortcut {
+	font-family: var(--forge-font-mono);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+/* ===== COMMAND PREVIEW ===== */
+
+.forge-command-preview {
+	padding: var(--forge-space-4);
+	background-color: var(--forge-bg-level-0);
+	border-top: 1px solid var(--vscode-widget-border);
+}
+
+.forge-command-preview-header {
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	color: var(--vscode-foreground);
+	margin-bottom: var(--forge-space-2);
+}
+
+.forge-command-preview-content {
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	color: var(--vscode-descriptionForeground);
+	line-height: var(--forge-leading-relaxed);
+}
+
+/* ===== COMMAND HINTS ===== */
+
+.forge-command-hints {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--forge-space-3) var(--forge-space-4);
+	background-color: var(--forge-bg-level-0);
+	border-top: 1px solid var(--vscode-widget-border);
+}
+
+.forge-command-hint-group {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-4);
+}
+
+.forge-command-hint {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-1);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-command-hint-icon {
+	font-size: 12px;
+}
+
+/* ===== BACKDROP ===== */
+
+.forge-command-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(4px);
+	z-index: calc(var(--forge-z-popover) - 1);
+	animation: forge-fade-in var(--forge-duration-fast) var(--forge-ease-out);
+}
+
+/* ===== LOADING STATE ===== */
+
+.forge-command-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--forge-space-8);
+}
+
+.forge-command-spinner {
+	width: 24px;
+	height: 24px;
+	border: 2px solid var(--forge-bg-level-3);
+	border-top-color: var(--forge-primary);
+	border-radius: var(--forge-radius-full);
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ===== EMPTY STATE ===== */
+
+.forge-command-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: var(--forge-space-8);
+	text-align: center;
+}
+
+.forge-command-empty-icon {
+	font-size: 48px;
+	color: var(--vscode-descriptionForeground);
+	opacity: 0.3;
+	margin-bottom: var(--forge-space-3);
+}
+
+.forge-command-empty-text {
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	color: var(--vscode-descriptionForeground);
+}

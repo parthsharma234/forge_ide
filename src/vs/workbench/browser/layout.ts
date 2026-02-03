@@ -273,6 +273,10 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 	private auxiliaryBarPartView!: ISerializableView;
 	private editorPartView!: ISerializableView;
 	private statusBarPartView!: ISerializableView;
+	// Forge IDE Custom Parts
+	private structurePanelPartView!: ISerializableView;
+	private artifactsPanelPartView!: ISerializableView;
+	private forgeActionBarPartView!: ISerializableView;
 
 	private environmentService!: IBrowserWorkbenchEnvironmentService;
 	private extensionService!: IExtensionService;
@@ -1582,6 +1586,10 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 		const auxiliaryBarPart = this.getPart(Parts.AUXILIARYBAR_PART);
 		const sideBar = this.getPart(Parts.SIDEBAR_PART);
 		const statusBar = this.getPart(Parts.STATUSBAR_PART);
+		// Forge IDE Custom Parts
+		const structurePanel = this.getPart(Parts.STRUCTURE_PANEL_PART);
+		const artifactsPanel = this.getPart(Parts.ARTIFACTS_PANEL_PART);
+		const forgeActionBar = this.getPart(Parts.FORGE_ACTION_BAR_PART);
 
 		// View references for all parts
 		this.titleBarPartView = titleBar;
@@ -1592,6 +1600,10 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 		this.panelPartView = panelPart;
 		this.auxiliaryBarPartView = auxiliaryBarPart;
 		this.statusBarPartView = statusBar;
+		// Forge IDE Custom Parts
+		this.structurePanelPartView = structurePanel;
+		this.artifactsPanelPartView = artifactsPanel;
+		this.forgeActionBarPartView = forgeActionBar;
 
 		const viewMap = {
 			[Parts.ACTIVITYBAR_PART]: this.activityBarPartView,
@@ -1601,7 +1613,11 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 			[Parts.PANEL_PART]: this.panelPartView,
 			[Parts.SIDEBAR_PART]: this.sideBarPartView,
 			[Parts.STATUSBAR_PART]: this.statusBarPartView,
-			[Parts.AUXILIARYBAR_PART]: this.auxiliaryBarPartView
+			[Parts.AUXILIARYBAR_PART]: this.auxiliaryBarPartView,
+			// Forge IDE Custom Parts
+			[Parts.STRUCTURE_PANEL_PART]: this.structurePanelPartView,
+			[Parts.ARTIFACTS_PANEL_PART]: this.artifactsPanelPartView,
+			[Parts.FORGE_ACTION_BAR_PART]: this.forgeActionBarPartView
 		};
 
 		const fromJSON = ({ type }: { type: Parts }) => viewMap[type];

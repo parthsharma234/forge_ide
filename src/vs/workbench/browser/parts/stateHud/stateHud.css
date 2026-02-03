@@ -1,0 +1,358 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE - State HUD Styling
+ *  Right panel with live build status, timeline, and actor presence
+ *--------------------------------------------------------------------------------------------*/
+
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== STATE HUD CONTAINER ===== */
+
+.forge-state-hud {
+	width: 280px;
+	height: 100%;
+	background-color: var(--forge-bg-level-1);
+	border-left: 1px solid var(--vscode-widget-border);
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: var(--forge-space-4);
+	gap: var(--forge-space-4);
+	animation: forge-slide-in-from-right var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-in-from-right {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* ===== STATUS CARDS ===== */
+
+.forge-hud-card {
+	background-color: var(--forge-bg-level-0);
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: var(--forge-radius-lg);
+	padding: var(--forge-space-4);
+	transition: var(--forge-transition-all);
+	animation: forge-fade-in var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+.forge-hud-card-header {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	margin-bottom: var(--forge-space-3);
+}
+
+.forge-hud-card-icon {
+	font-size: 16px;
+	flex-shrink: 0;
+}
+
+.forge-hud-card-title {
+	flex: 1;
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	letter-spacing: var(--forge-tracking-tight);
+	color: var(--vscode-foreground);
+}
+
+.forge-hud-card-content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+}
+
+/* ===== BUILD STATUS CARD ===== */
+
+.forge-build-status {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+}
+
+.forge-build-indicator {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+}
+
+.forge-build-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: var(--forge-radius-full);
+	flex-shrink: 0;
+}
+
+.forge-build-dot.success {
+	background-color: var(--forge-success);
+	box-shadow: 0 0 10px var(--forge-success);
+}
+
+.forge-build-dot.warning {
+	background-color: var(--forge-warning);
+	box-shadow: 0 0 10px var(--forge-warning);
+}
+
+.forge-build-dot.error {
+	background-color: var(--forge-error);
+	box-shadow: 0 0 10px var(--forge-error);
+}
+
+.forge-build-dot.running {
+	background-color: var(--forge-primary);
+	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.forge-build-text {
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-medium);
+	color: var(--vscode-foreground);
+}
+
+.forge-build-metric {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--forge-space-2);
+	background-color: var(--forge-bg-level-1);
+	border-radius: var(--forge-radius-sm);
+}
+
+.forge-build-metric-label {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-build-metric-value {
+	font-family: var(--forge-font-mono);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	color: var(--vscode-foreground);
+}
+
+/* ===== TIMELINE CARD ===== */
+
+.forge-timeline {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-3);
+}
+
+.forge-timeline-progress {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+}
+
+.forge-timeline-label {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.forge-timeline-duration {
+	font-family: var(--forge-font-mono);
+	font-weight: var(--forge-weight-semibold);
+	color: var(--vscode-foreground);
+}
+
+.forge-timeline-bar {
+	height: 6px;
+	background-color: var(--forge-bg-level-2);
+	border-radius: var(--forge-radius-full);
+	overflow: hidden;
+}
+
+.forge-timeline-bar-fill {
+	height: 100%;
+	background: linear-gradient(90deg, var(--forge-primary), var(--forge-warning));
+	border-radius: var(--forge-radius-full);
+	transition: width 1s ease-out;
+}
+
+.forge-timeline-events {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-1);
+}
+
+.forge-timeline-event {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--forge-space-2);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-timeline-event-dot {
+	width: 4px;
+	height: 4px;
+	border-radius: var(--forge-radius-full);
+	background-color: var(--forge-primary);
+	margin-top: 6px;
+	flex-shrink: 0;
+}
+
+.forge-timeline-event-text {
+	flex: 1;
+}
+
+.forge-timeline-event-time {
+	font-family: var(--forge-font-mono);
+	color: var(--vscode-descriptionForeground);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ===== ACTOR PRESENCE CARD ===== */
+
+.forge-presence {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+}
+
+.forge-presence-actor {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-3);
+	background-color: var(--forge-bg-level-1);
+	border-radius: var(--forge-radius-md);
+	border-left: 3px solid transparent;
+}
+
+.forge-presence-actor.active {
+	border-left-color: var(--forge-primary);
+}
+
+.forge-presence-actor.ai {
+	border-left-color: var(--forge-ai-purple);
+}
+
+.forge-presence-header {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+}
+
+.forge-presence-name {
+	flex: 1;
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	color: var(--vscode-foreground);
+}
+
+.forge-presence-activity {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-presence-progress {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+}
+
+.forge-presence-progress-bar {
+	flex: 1;
+	height: 4px;
+	background-color: var(--forge-bg-level-0);
+	border-radius: var(--forge-radius-full);
+	overflow: hidden;
+}
+
+.forge-presence-progress-fill {
+	height: 100%;
+	background-color: var(--forge-ai-purple);
+	border-radius: var(--forge-radius-full);
+	transition: width 0.3s ease-out;
+}
+
+.forge-presence-progress-text {
+	font-family: var(--forge-font-mono);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+}
+
+/* ===== QUICK ACTIONS ===== */
+
+.forge-quick-actions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-2);
+}
+
+.forge-quick-action-button {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-3);
+	background-color: var(--forge-primary);
+	color: white;
+	border: none;
+	border-radius: var(--forge-radius-md);
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-semibold);
+	cursor: pointer;
+	transition: var(--forge-transition-all);
+}
+
+.forge-quick-action-button:hover {
+	background-color: var(--forge-primary-hover);
+	transform: translateY(-1px);
+	box-shadow: 0 0 12px rgba(255, 107, 53, 0.3);
+}
+
+.forge-quick-action-button:active {
+	background-color: var(--forge-primary-active);
+	transform: translateY(0);
+}
+
+.forge-quick-action-icon {
+	font-size: 16px;
+}
+
+.forge-quick-input {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-2) var(--forge-space-3);
+	background-color: var(--forge-bg-level-0);
+	border: 1px solid var(--vscode-widget-border);
+	border-radius: var(--forge-radius-md);
+	transition: var(--forge-transition-all);
+}
+
+.forge-quick-input:focus-within {
+	border-color: var(--forge-primary);
+	box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.1);
+}
+
+.forge-quick-input input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	color: var(--vscode-foreground);
+}
+
+.forge-quick-input input::placeholder {
+	color: var(--vscode-input-placeholderForeground);
+}

@@ -1,0 +1,235 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Anthropic. All rights reserved.
+ *  Forge IDE - Context Rail Styling
+ *  Left rail with recent files, intent actions, and actors
+ *--------------------------------------------------------------------------------------------*/
+
+/* Import Forge Design System */
+@import url('../../media/forge-design-system.css');
+
+/* ===== CONTEXT RAIL CONTAINER ===== */
+
+.forge-context-rail {
+	width: 240px;
+	height: 100%;
+	background-color: var(--forge-bg-level-1);
+	border-right: 1px solid var(--vscode-widget-border);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	animation: forge-slide-in-from-left var(--forge-duration-normal) var(--forge-ease-out);
+}
+
+@keyframes forge-slide-in-from-left {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* ===== SECTION HEADERS ===== */
+
+.forge-context-section {
+	display: flex;
+	flex-direction: column;
+	padding: var(--forge-space-4) var(--forge-space-3);
+	border-bottom: 1px solid var(--vscode-widget-border);
+}
+
+.forge-context-section-header {
+	font-family: var(--forge-font-display);
+	font-size: var(--forge-text-xs);
+	font-weight: var(--forge-weight-bold);
+	text-transform: uppercase;
+	letter-spacing: var(--forge-tracking-wide);
+	color: var(--vscode-descriptionForeground);
+	margin-bottom: var(--forge-space-3);
+	padding: 0 var(--forge-space-1);
+}
+
+/* ===== RECENT FILES LIST ===== */
+
+.forge-recent-files {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-1);
+}
+
+.forge-recent-file-item {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-2) var(--forge-space-3);
+	border-radius: var(--forge-radius-md);
+	background-color: transparent;
+	cursor: pointer;
+	transition: var(--forge-transition-all);
+	border-left: 2px solid transparent;
+}
+
+.forge-recent-file-item:hover {
+	background-color: var(--forge-bg-level-2);
+	border-left-color: var(--forge-primary);
+}
+
+.forge-recent-file-item.active {
+	background-color: var(--forge-bg-level-3);
+	border-left-color: var(--forge-primary);
+}
+
+.forge-recent-file-icon {
+	flex-shrink: 0;
+	font-size: 16px;
+	color: var(--vscode-descriptionForeground);
+}
+
+.forge-recent-file-name {
+	flex: 1;
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-medium);
+	color: var(--vscode-foreground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.forge-recent-file-time {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ===== INTENT ACTIONS ===== */
+
+.forge-intent-actions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-1);
+}
+
+.forge-intent-action-item {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-2) var(--forge-space-3);
+	border-radius: var(--forge-radius-md);
+	background-color: transparent;
+	cursor: pointer;
+	transition: var(--forge-transition-all);
+	border: 1px solid transparent;
+}
+
+.forge-intent-action-item:hover {
+	background-color: var(--forge-bg-level-2);
+	border-color: var(--forge-primary);
+}
+
+.forge-intent-action-icon {
+	flex-shrink: 0;
+	font-size: 16px;
+	color: var(--forge-primary);
+}
+
+.forge-intent-action-label {
+	flex: 1;
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-medium);
+	color: var(--vscode-foreground);
+}
+
+.forge-intent-action-kbd {
+	font-family: var(--forge-font-mono);
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	background-color: var(--forge-bg-level-0);
+	padding: 2px 6px;
+	border-radius: var(--forge-radius-sm);
+	border: 1px solid var(--vscode-widget-border);
+}
+
+/* ===== ACTORS ===== */
+
+.forge-actors {
+	display: flex;
+	flex-direction: column;
+	gap: var(--forge-space-1);
+}
+
+.forge-actor-item {
+	display: flex;
+	align-items: center;
+	gap: var(--forge-space-2);
+	padding: var(--forge-space-2) var(--forge-space-3);
+	border-radius: var(--forge-radius-md);
+	background-color: transparent;
+}
+
+.forge-actor-avatar {
+	width: 24px;
+	height: 24px;
+	border-radius: var(--forge-radius-full);
+	background-color: var(--forge-bg-level-3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	flex-shrink: 0;
+}
+
+.forge-actor-avatar.you {
+	background-color: var(--forge-primary);
+	color: white;
+}
+
+.forge-actor-avatar.ai {
+	background-color: var(--forge-ai-purple);
+	color: white;
+}
+
+.forge-actor-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.forge-actor-name {
+	font-family: var(--forge-font-text);
+	font-size: var(--forge-text-sm);
+	font-weight: var(--forge-weight-medium);
+	color: var(--vscode-foreground);
+}
+
+.forge-actor-status {
+	font-size: var(--forge-text-xs);
+	color: var(--vscode-descriptionForeground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.forge-actor-indicator {
+	width: 8px;
+	height: 8px;
+	border-radius: var(--forge-radius-full);
+	background-color: var(--forge-success);
+	flex-shrink: 0;
+}
+
+.forge-actor-indicator.working {
+	background-color: var(--forge-warning);
+	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.5;
+	}
+}
