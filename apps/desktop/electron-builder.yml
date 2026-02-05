@@ -1,0 +1,27 @@
+﻿appId: com.forge.ide
+productName: Forge Dev IDE
+directories:
+  output: dist/release
+  buildResources: ../../resources
+files:
+  - dist/**
+  - package.json
+extraResources:
+  - from: ../../resources/forge-transparent.svg
+    to: forge-transparent.svg
+  - from: ../../resources/forge-transparent.png
+    to: forge-transparent.png
+asar: true
+publish:
+  provider: generic
+  url: ${FORGE_UPDATE_URL}
+mac:
+  category: public.app-category.developer-tools
+  target: dmg
+  icon: ../../resources/forge-transparent.png
+win:
+  target: nsis
+  icon: ../../resources/forge-transparent.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
