@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Editor from '@monaco-editor/react';
 import { Terminal as XTerm } from 'xterm';
 import { FitAddon } from 'xterm-addon-fit';
@@ -44,63 +44,63 @@ type DebugConfiguration = {
   env?: Record<string, string>;
 };
 
-// Monaco theme - VS Code Dark+ exact colors
+// Monaco theme — aligned with Industrial Precision palette
 const forgeMonacoTheme = {
   base: 'vs-dark' as const,
   inherit: true,
   rules: [
-    { token: '', foreground: 'd4d4d4', background: '1e1e1e' },
-    { token: 'comment', foreground: '6a9955', fontStyle: 'italic' },
-    { token: 'keyword', foreground: '569cd6' },
+    { token: '', foreground: 'e8e9eb', background: '0b0c0e' },
+    { token: 'comment', foreground: '6b6f78', fontStyle: 'italic' },
+    { token: 'keyword', foreground: '5b9cf5' },
     { token: 'keyword.control', foreground: 'c586c0' },
-    { token: 'storage', foreground: '569cd6' },
-    { token: 'storage.type', foreground: '569cd6' },
-    { token: 'string', foreground: 'ce9178' },
-    { token: 'string.escape', foreground: 'd7ba7d' },
-    { token: 'number', foreground: 'b5cea8' },
-    { token: 'constant', foreground: '569cd6' },
-    { token: 'variable', foreground: '9cdcfe' },
-    { token: 'variable.parameter', foreground: '9cdcfe' },
-    { token: 'type', foreground: '4ec9b0' },
-    { token: 'type.identifier', foreground: '4ec9b0' },
-    { token: 'class', foreground: '4ec9b0' },
-    { token: 'interface', foreground: '4ec9b0' },
-    { token: 'function', foreground: 'dcdcaa' },
-    { token: 'method', foreground: 'dcdcaa' },
-    { token: 'property', foreground: '9cdcfe' },
-    { token: 'operator', foreground: 'd4d4d4' },
-    { token: 'delimiter', foreground: 'd4d4d4' },
-    { token: 'tag', foreground: '569cd6' },
-    { token: 'attribute.name', foreground: '9cdcfe' },
-    { token: 'attribute.value', foreground: 'ce9178' },
+    { token: 'storage', foreground: '5b9cf5' },
+    { token: 'storage.type', foreground: '5b9cf5' },
+    { token: 'string', foreground: 'e8943a' },
+    { token: 'string.escape', foreground: 'f0a752' },
+    { token: 'number', foreground: '3ec97a' },
+    { token: 'constant', foreground: '5b9cf5' },
+    { token: 'variable', foreground: '9da0a7' },
+    { token: 'variable.parameter', foreground: '9da0a7' },
+    { token: 'type', foreground: '3ec97a' },
+    { token: 'type.identifier', foreground: '3ec97a' },
+    { token: 'class', foreground: '3ec97a' },
+    { token: 'interface', foreground: '3ec97a' },
+    { token: 'function', foreground: 'e8e9eb' },
+    { token: 'method', foreground: 'e8e9eb' },
+    { token: 'property', foreground: '9da0a7' },
+    { token: 'operator', foreground: '6b6f78' },
+    { token: 'delimiter', foreground: '6b6f78' },
+    { token: 'tag', foreground: '5b9cf5' },
+    { token: 'attribute.name', foreground: '9da0a7' },
+    { token: 'attribute.value', foreground: 'e8943a' },
   ],
   colors: {
-    'editor.background': '#0f0f11',
-    'editor.foreground': '#ededed',
-    'editor.lineHighlightBackground': '#161618',
+    'editor.background': '#0b0c0e',
+    'editor.foreground': '#e8e9eb',
+    'editor.lineHighlightBackground': '#111214',
     'editor.lineHighlightBorder': '#00000000',
-    'editor.selectionBackground': '#2b2b2f',
-    'editor.selectionHighlightBackground': '#2b2b2f',
-    'editor.inactiveSelectionBackground': '#1f1f23',
-    'editorCursor.foreground': '#ff7f3f',
-    'editorWhitespace.foreground': '#2b2b2f',
-    'editorIndentGuide.background': '#2b2b2f',
-    'editorIndentGuide.activeBackground': '#3a3a40',
-    'editorLineNumber.foreground': '#52525b',
-    'editorLineNumber.activeForeground': '#a1a1aa',
-    'editorGutter.background': '#0f0f11',
+    'editor.selectionBackground': '#1a1c1f',
+    'editor.selectionHighlightBackground': '#1a1c1f80',
+    'editor.inactiveSelectionBackground': '#16171a',
+    'editorCursor.foreground': '#e8943a',
+    'editorWhitespace.foreground': '#1e2024',
+    'editorIndentGuide.background': '#1e2024',
+    'editorIndentGuide.activeBackground': '#282a2f',
+    'editorLineNumber.foreground': '#3e4148',
+    'editorLineNumber.activeForeground': '#9da0a7',
+    'editorGutter.background': '#0b0c0e',
     'scrollbar.shadow': '#000000',
-    'scrollbarSlider.background': '#2b2b2f66',
-    'scrollbarSlider.hoverBackground': '#3a3a40b3',
-    'scrollbarSlider.activeBackground': '#52525b66',
-    'minimap.background': '#0f0f11',
-    'editorWidget.background': '#161618',
-    'editorWidget.border': '#2b2b2f',
-    'editorSuggestWidget.background': '#161618',
-    'editorSuggestWidget.border': '#2b2b2f',
-    'editorSuggestWidget.selectedBackground': '#1f1f23',
-    'editorHoverWidget.background': '#161618',
-    'editorHoverWidget.border': '#2b2b2f',
+    'scrollbarSlider.background': '#1e202466',
+    'scrollbarSlider.hoverBackground': '#282a2fb3',
+    'scrollbarSlider.activeBackground': '#3e414866',
+    'minimap.background': '#0b0c0e',
+    'editorWidget.background': '#0f1012',
+    'editorWidget.border': '#1e2024',
+    'editorSuggestWidget.background': '#0f1012',
+    'editorSuggestWidget.border': '#1e2024',
+    'editorSuggestWidget.selectedBackground': '#16171a',
+    'editorHoverWidget.background': '#0f1012',
+    'editorHoverWidget.border': '#1e2024',
   },
 };
 
@@ -275,14 +275,8 @@ const App: React.FC = () => {
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [expandedNode, setExpandedNode] = useState<'sequence' | 'build' | 'tests' | 'deploy' | null>('tests');
   const [focusedNode, setFocusedNode] = useState<'sequence' | 'build' | 'tests' | 'deploy'>('tests');
-  const [nodeOrder, setNodeOrder] = useState<Array<'sequence' | 'build' | 'tests' | 'deploy'>>([
-    'sequence',
-    'build',
-    'tests',
-    'deploy',
-  ]);
-  const dragNodeRef = useRef<'sequence' | 'build' | 'tests' | 'deploy' | null>(null);
   const [showWelcome, setShowWelcome] = useState(false);
+  const [welcomeStep, setWelcomeStep] = useState<1 | 2 | 3>(1);
   const [structureWidth, setStructureWidth] = useState(260);
   const [artifactsWidth, setArtifactsWidth] = useState(260);
   const [draggingPanel, setDraggingPanel] = useState<'structure' | 'artifacts' | null>(null);
@@ -290,6 +284,9 @@ const App: React.FC = () => {
   const [showArtifacts, setShowArtifacts] = useState(true);
   const [uiMode, setUiMode] = useState<'forge' | 'ide'>('forge');
   const [modeTransition, setModeTransition] = useState(false);
+  const [transitionTarget, setTransitionTarget] = useState<'forge' | 'ide'>('ide');
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
+  const menuBarRef = useRef<HTMLElement | null>(null);
   const mainGridRef = useRef<HTMLDivElement | null>(null);
   const structureRef = useRef<HTMLDivElement | null>(null);
   const artifactsRef = useRef<HTMLDivElement | null>(null);
@@ -1266,20 +1263,24 @@ const App: React.FC = () => {
     { id: 'run-deploy', label: 'Run: Deploy', action: () => runTask('deploy') },
     { id: 'help-commands', label: 'Help: Command Palette', action: () => { setCommandOpen(true); setQuery(''); } },
     { id: 'quick-open', label: 'Quick Open', shortcut: `${modKey}+P`, action: () => { setCommandOpen(false); setQuickOpenOpen(true); } },
-    { id: 'extensions-install', label: 'Extensions: Install', action: async () => {
-      await forge.installExtension();
-      const list = await forge.listExtensions();
-      setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
-      const commands = await forge.listExtensionCommands();
-      setExtensionCommands(commands.map((cmd) => ({ id: cmd.id, title: cmd.title })));
-    } },
-    { id: 'extensions-reload', label: 'Extensions: Reload', action: async () => {
-      await forge.reloadExtensions();
-      const list = await forge.listExtensions();
-      setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
-      const commands = await forge.listExtensionCommands();
-      setExtensionCommands(commands.map((cmd) => ({ id: cmd.id, title: cmd.title })));
-    } },
+    {
+      id: 'extensions-install', label: 'Extensions: Install', action: async () => {
+        await forge.installExtension();
+        const list = await forge.listExtensions();
+        setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
+        const commands = await forge.listExtensionCommands();
+        setExtensionCommands(commands.map((cmd) => ({ id: cmd.id, title: cmd.title })));
+      }
+    },
+    {
+      id: 'extensions-reload', label: 'Extensions: Reload', action: async () => {
+        await forge.reloadExtensions();
+        const list = await forge.listExtensions();
+        setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
+        const commands = await forge.listExtensionCommands();
+        setExtensionCommands(commands.map((cmd) => ({ id: cmd.id, title: cmd.title })));
+      }
+    },
     { id: 'task-build', label: 'Execution: Build', hint: 'forge.tasks.json', action: () => runTask('build') },
     { id: 'task-test', label: 'Execution: Test', hint: 'forge.tasks.json', action: () => runTask('test') },
     { id: 'task-deploy', label: 'Execution: Deploy', hint: 'forge.tasks.json', action: () => runTask('deploy') },
@@ -1458,6 +1459,171 @@ const App: React.FC = () => {
     })),
   ], [tasks, activeEditorTab, modKey, extensionCommands, activePath, secondaryPath, splitMode, activePane, showStructure, showArtifacts, uiMode]);
 
+  type MenuItem = { label?: string; shortcut?: string; action?: () => void; disabled?: boolean; separator?: boolean };
+
+  const editorAction = useCallback((actionId: string) => () => {
+    const editor = editorRef.current;
+    if (editor) { editor.focus(); editor.trigger('menu', actionId, null); }
+  }, []);
+
+  const menuDefinitions: Record<string, MenuItem[]> = useMemo(() => ({
+    File: [
+      { label: 'New File', shortcut: `${modKey}+N`, action: () => { /* TODO: create untitled file */ } },
+      { separator: true },
+      { label: 'Open System...', action: () => dismissWelcome(true) },
+      { label: 'Switch Project...', action: () => forge.openWorkspace() },
+      { separator: true },
+      { label: 'Save', shortcut: `${modKey}+S`, action: () => {
+        if (activeEditorTab) {
+          forge.saveFile(activeEditorTab.path, activeEditorTab.content).then(() => {
+            setTabs((cur) => cur.map((t) => t.path === activeEditorTab.path ? { ...t, dirty: false } : t));
+          });
+        }
+      }, disabled: !activeEditorTab?.dirty },
+      { label: 'Save All', shortcut: `${modKey}+K S`, action: () => {
+        tabs.filter((t) => t.dirty).forEach((t) => {
+          forge.saveFile(t.path, t.content).then(() => {
+            setTabs((cur) => cur.map((tab) => tab.path === t.path ? { ...tab, dirty: false } : tab));
+          });
+        });
+      } },
+      { separator: true },
+      { label: 'Close Tab', shortcut: `${modKey}+W`, action: () => {
+        if (activePath) {
+          setTabs((cur) => cur.filter((t) => t.path !== activePath));
+          const remaining = tabs.filter((t) => t.path !== activePath);
+          setActivePath(remaining.length > 0 ? remaining[remaining.length - 1].path : null);
+        }
+      }, disabled: !activePath },
+      { label: 'Close All Tabs', action: () => { setTabs([]); setActivePath(null); setSecondaryPath(null); } },
+    ],
+    Edit: [
+      { label: 'Undo', shortcut: `${modKey}+Z`, action: editorAction('undo'), disabled: !activePath },
+      { label: 'Redo', shortcut: `${modKey}+Shift+Z`, action: editorAction('redo'), disabled: !activePath },
+      { separator: true },
+      { label: 'Cut', shortcut: `${modKey}+X`, action: editorAction('editor.action.clipboardCutAction'), disabled: !activePath },
+      { label: 'Copy', shortcut: `${modKey}+C`, action: editorAction('editor.action.clipboardCopyAction'), disabled: !activePath },
+      { label: 'Paste', shortcut: `${modKey}+V`, action: editorAction('editor.action.clipboardPasteAction'), disabled: !activePath },
+      { separator: true },
+      { label: 'Find', shortcut: `${modKey}+F`, action: editorAction('actions.find'), disabled: !activePath },
+      { label: 'Replace', shortcut: `${modKey}+H`, action: editorAction('editor.action.startFindReplaceAction'), disabled: !activePath },
+      { label: 'Find in Files', shortcut: `${modKey}+Shift+F`, action: () => { setActiveRail('search'); setBottomTab('search'); setSearchMode('text'); } },
+      { separator: true },
+      { label: 'Toggle Line Comment', shortcut: `${modKey}+/`, action: editorAction('editor.action.commentLine'), disabled: !activePath },
+      { label: 'Toggle Block Comment', shortcut: `${modKey}+Shift+A`, action: editorAction('editor.action.blockComment'), disabled: !activePath },
+    ],
+    Selection: [
+      { label: 'Select All', shortcut: `${modKey}+A`, action: editorAction('editor.action.selectAll'), disabled: !activePath },
+      { label: 'Expand Selection', shortcut: `${modKey}+Shift+Right`, action: editorAction('editor.action.smartSelect.expand'), disabled: !activePath },
+      { label: 'Shrink Selection', shortcut: `${modKey}+Shift+Left`, action: editorAction('editor.action.smartSelect.shrink'), disabled: !activePath },
+      { separator: true },
+      { label: 'Copy Line Up', shortcut: 'Alt+Shift+Up', action: editorAction('editor.action.copyLinesUpAction'), disabled: !activePath },
+      { label: 'Copy Line Down', shortcut: 'Alt+Shift+Down', action: editorAction('editor.action.copyLinesDownAction'), disabled: !activePath },
+      { label: 'Move Line Up', shortcut: 'Alt+Up', action: editorAction('editor.action.moveLinesUpAction'), disabled: !activePath },
+      { label: 'Move Line Down', shortcut: 'Alt+Down', action: editorAction('editor.action.moveLinesDownAction'), disabled: !activePath },
+      { separator: true },
+      { label: 'Add Cursor Above', shortcut: `${modKey}+Alt+Up`, action: editorAction('editor.action.insertCursorAbove'), disabled: !activePath },
+      { label: 'Add Cursor Below', shortcut: `${modKey}+Alt+Down`, action: editorAction('editor.action.insertCursorBelow'), disabled: !activePath },
+    ],
+    View: [
+      { label: 'Command Palette...', shortcut: `${modKey}+Shift+P`, action: () => { setCommandOpen(true); setQuery(''); } },
+      { label: 'Quick Open...', shortcut: `${modKey}+P`, action: () => { setQuickOpenOpen(true); setCommandOpen(false); } },
+      { separator: true },
+      { label: showStructure ? 'Hide Structure Panel' : 'Show Structure Panel', action: () => setShowStructure((c) => !c) },
+      { label: showArtifacts ? 'Hide Artifacts Panel' : 'Show Artifacts Panel', action: () => setShowArtifacts((c) => !c) },
+      { separator: true },
+      { label: 'Terminal', shortcut: `${modKey}+\``, action: () => { setActiveRail('terminal'); setBottomTab('terminal'); } },
+      { label: 'Execution Output', action: () => { setActiveRail('tasks'); setBottomTab('tasks'); } },
+      { label: 'Git', action: () => { setActiveRail('git'); setBottomTab('git'); } },
+      { label: 'Search', shortcut: `${modKey}+Shift+F`, action: () => { setActiveRail('search'); setBottomTab('search'); } },
+      { label: 'Debug', action: () => { setActiveRail('debug'); setBottomTab('debug'); } },
+      { separator: true },
+      { label: 'Split Vertical', action: () => { setSplitMode('vertical'); if (!secondaryPath) setSecondaryPath(activePath); } },
+      { label: 'Split Horizontal', action: () => { setSplitMode('horizontal'); if (!secondaryPath) setSecondaryPath(activePath); } },
+      { label: 'Single Pane', action: () => { setSplitMode('single'); setSecondaryPath(null); setActivePane('primary'); } },
+      { separator: true },
+      { label: 'Toggle Minimap', action: () => setMinimapEnabled((c) => !c) },
+      { label: 'Toggle Word Wrap', action: editorAction('editor.action.toggleWordWrap') },
+    ],
+    Go: [
+      { label: 'Go to File...', shortcut: `${modKey}+P`, action: () => { setQuickOpenOpen(true); setCommandOpen(false); } },
+      { label: 'Go to Line...', shortcut: `${modKey}+G`, action: editorAction('editor.action.gotoLine'), disabled: !activePath },
+      { label: 'Go to Symbol...', shortcut: `${modKey}+Shift+O`, action: editorAction('editor.action.quickOutline'), disabled: !activePath },
+      { separator: true },
+      { label: 'Go to Definition', shortcut: 'F12', action: editorAction('editor.action.revealDefinition'), disabled: !activePath },
+      { label: 'Go to References', shortcut: 'Shift+F12', action: editorAction('editor.action.referenceSearch.trigger'), disabled: !activePath },
+      { separator: true },
+      { label: 'Rename Symbol', shortcut: 'F2', action: editorAction('editor.action.rename'), disabled: !activePath },
+      { label: 'Format Document', shortcut: `${modKey}+Shift+I`, action: editorAction('editor.action.formatDocument'), disabled: !activePath },
+    ],
+    Execution: [
+      { label: 'Build', action: () => runTask('build') },
+      { label: 'Test', action: () => runTask('test') },
+      { label: 'Deploy', action: () => runTask('deploy') },
+      { separator: true },
+      { label: 'Install Extension...', action: async () => {
+        await forge.installExtension();
+        const list = await forge.listExtensions();
+        setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
+        const cmds = await forge.listExtensionCommands();
+        setExtensionCommands(cmds.map((cmd) => ({ id: cmd.id, title: cmd.title })));
+      } },
+      { label: 'Reload Extensions', action: async () => {
+        await forge.reloadExtensions();
+        const list = await forge.listExtensions();
+        setExtensions(list.map((ext) => ({ id: ext.id, name: ext.displayName ?? ext.name, version: ext.version })));
+        const cmds = await forge.listExtensionCommands();
+        setExtensionCommands(cmds.map((cmd) => ({ id: cmd.id, title: cmd.title })));
+      } },
+    ],
+    History: [
+      { label: 'View Git Log', action: () => { setActiveRail('git'); setBottomTab('git'); } },
+      { separator: true },
+      ...gitLog.slice(0, 8).map((commit) => ({
+        label: `${commit.hash.slice(0, 7)} — ${commit.subject.slice(0, 40)}`,
+        action: () => { setSelectedCommit(commit.hash); setActiveRail('git'); setBottomTab('git'); },
+      })),
+    ],
+    Run: [
+      { label: 'Build', action: () => runTask('build') },
+      { label: 'Run Tests', action: () => runTask('test') },
+      { label: 'Deploy', action: () => runTask('deploy') },
+      { separator: true },
+      { label: 'Start Debugging', shortcut: 'F5', action: () => startDebugSession(), disabled: !activeDebugConfig },
+      { label: 'Toggle Breakpoint', shortcut: 'F9', action: () => {
+        if (activePath && editorRef.current) {
+          const line = editorRef.current.getPosition()?.lineNumber;
+          if (line) {
+            setBreakpoints((prev) => {
+              const fileBreaks = prev[activePath] ?? [];
+              return { ...prev, [activePath]: fileBreaks.includes(line) ? fileBreaks.filter((l) => l !== line) : [...fileBreaks, line] };
+            });
+          }
+        }
+      }, disabled: !activePath },
+    ],
+    Help: [
+      { label: 'Command Palette...', shortcut: `${modKey}+Shift+P`, action: () => { setCommandOpen(true); setQuery(''); } },
+      { label: 'Toggle System / Code View', action: () => toggleUiMode() },
+    ],
+  }), [modKey, activeEditorTab, activePath, secondaryPath, tabs, showStructure, showArtifacts, splitMode, gitLog, activeDebugConfig, editorAction]);
+
+  const handleMenuClick = (menuName: string) => {
+    setActiveMenu((current) => current === menuName ? null : menuName);
+  };
+
+  const handleMenuHover = (menuName: string) => {
+    if (activeMenu && activeMenu !== menuName) {
+      setActiveMenu(menuName);
+    }
+  };
+
+  const handleMenuItemClick = (item: MenuItem) => {
+    if (item.separator || item.disabled) return;
+    setActiveMenu(null);
+    item.action?.();
+  };
+
   const filteredFiles = query
     ? files.filter((file) => file.toLowerCase().includes(query.toLowerCase())).slice(0, 20)
     : files.slice(0, 20);
@@ -1504,13 +1670,6 @@ const App: React.FC = () => {
 
   const sequenceState = taskStatuses.some((status) => status.state !== 'idle') ? 'success' : 'idle';
 
-  const timelineSteps = [
-    { id: 'sequence', label: 'Sequence Initiated', tone: sequenceState, duration: '' },
-    { id: 'build', label: 'Build', tone: statusTone(buildStatus), duration: formatDuration(buildStatus?.startedAt, buildStatus?.finishedAt) },
-    { id: 'tests', label: 'Tests', tone: statusTone(testStatus), duration: formatDuration(testStatus?.startedAt, testStatus?.finishedAt) },
-    { id: 'deploy', label: 'Deploy', tone: statusTone(deployStatus), duration: formatDuration(deployStatus?.startedAt, deployStatus?.finishedAt) },
-  ];
-
   const overallLabel = overallState === 'failed'
     ? 'Critical'
     : overallState === 'running'
@@ -1518,15 +1677,6 @@ const App: React.FC = () => {
       : overallState === 'success'
         ? 'Success'
         : 'Idle';
-
-  const stepMeta = (stepId: string, duration: string) => {
-    if (duration) return duration;
-    if (stepId === 'sequence') return sequenceState === 'success' ? 'Initiated' : 'Idle';
-    if (stepId === 'build') return statusLabel(buildStatus);
-    if (stepId === 'tests') return statusLabel(testStatus);
-    if (stepId === 'deploy') return statusLabel(deployStatus);
-    return 'Idle';
-  };
 
 
   const clampDrawerSize = (width: number, height: number, left = 16, top = 16) => {
@@ -1544,10 +1694,10 @@ const App: React.FC = () => {
   const drawerStyle = drawerExpanded
     ? undefined
     : {
-        width: `${drawerSize.width}px`,
-        height: `${drawerSize.height}px`,
-        ...(drawerPos ? { left: `${drawerPos.x}px`, top: `${drawerPos.y}px`, right: 'auto', bottom: 'auto' } : {}),
-      };
+      width: `${drawerSize.width}px`,
+      height: `${drawerSize.height}px`,
+      ...(drawerPos ? { left: `${drawerPos.x}px`, top: `${drawerPos.y}px`, right: 'auto', bottom: 'auto' } : {}),
+    };
 
   const startDrawerDrag = (event: React.MouseEvent) => {
     if (event.button !== 0) return;
@@ -1587,17 +1737,14 @@ const App: React.FC = () => {
   };
 
   const toggleUiMode = () => {
-    setModeTransition(true);
+    if (modeTransition) return;
     const nextMode = uiMode === 'forge' ? 'ide' : 'forge';
-    window.setTimeout(() => setUiMode(nextMode), 1700);
-    window.setTimeout(() => setModeTransition(false), 2400);
+    setTransitionTarget(nextMode);
+    setModeTransition(true);
+    window.setTimeout(() => setUiMode(nextMode), 500);
+    window.setTimeout(() => setModeTransition(false), 1400);
   };
 
-  const openMenuCommands = (label: string) => {
-    setQuickOpenOpen(false);
-    setCommandOpen(true);
-    setQuery(`${label}: `);
-  };
 
   const dismissWelcome = (openSystem = false) => {
     setShowWelcome(false);
@@ -1627,7 +1774,7 @@ const App: React.FC = () => {
             onClick={() => setBottomPanelOpen(false)}
             title="Close Panel"
           >
-            x
+            <span className="codicon codicon-close" />
           </button>
         </div>
         <div className="bottom-body">
@@ -1653,7 +1800,7 @@ const App: React.FC = () => {
                     setActiveTerminalId(session.id);
                   }}
                 >
-                  New Terminal
+                  <span className="codicon codicon-add" /> New
                 </button>
               </div>
               <div ref={terminalContainerRef} className="terminal-container" />
@@ -1759,7 +1906,7 @@ const App: React.FC = () => {
                   value={commitMessage}
                   onChange={(event) => setCommitMessage(event.target.value)}
                 />
-                <button className="ghost" onClick={commitChanges} disabled={!commitMessage.trim()}>
+                <button className="ghost" onClick={submitCommit} disabled={!commitMessage.trim()}>
                   Commit
                 </button>
               </div>
@@ -1896,8 +2043,9 @@ const App: React.FC = () => {
       </div>
     ) : (
       <div className="bottom-collapsed">
-        <span>Panel closed</span>
-        <button className="panel-toggle" onClick={() => setBottomPanelOpen(true)}>Open Panel</button>
+        <button className="panel-toggle" onClick={() => setBottomPanelOpen(true)}>
+          <span className="codicon codicon-chevron-up" /> Panel
+        </button>
       </div>
     )
   );
@@ -1918,59 +2066,12 @@ const App: React.FC = () => {
     { id: 'deploy', label: 'CI/CD', tone: deployStatus ? statusTone(deployStatus) : 'idle', meta: deployMeta },
   ];
 
-  const testErrorCount = diagnostics.length;
-  const testSummary = testErrorCount > 0
-    ? `Tests: ${testErrorCount} errors`
-    : testStatus?.state === 'running'
-      ? 'Tests: running'
-      : testStatus?.state === 'success'
-        ? 'Tests: success'
-        : testStatus?.state === 'failed'
-          ? 'Tests: failed'
-        : 'Tests: idle';
-  const scrubPhase = scrubValue < 25 ? 'sequence' : scrubValue < 55 ? 'build' : scrubValue < 80 ? 'tests' : 'deploy';
   const scrubLabel = `${Math.round((scrubValue / 100) * 60)}s`;
-  const signals = diagnostics.slice(0, 6).map((item, index) => ({
+  const visibleSignals = diagnostics.slice(0, 6).map((item, index) => ({
     id: `${item.file}-${item.line}-${index}`,
     label: `${toRelativePath(item.file)}:${item.line}`,
     position: 20 + index * 12,
   }));
-  const fallbackSignals = [
-    { id: 'sig-1', label: 'warm start', position: 22 },
-    { id: 'sig-2', label: 'deps resolved', position: 38 },
-    { id: 'sig-3', label: 'tests queued', position: 61 },
-  ];
-  const visibleSignals = signals.length > 0 ? signals : fallbackSignals;
-  const replNodes = [
-    {
-      id: 'sequence' as const,
-      label: 'Sequence',
-      status: sequenceState,
-      summary: sequenceState === 'success' ? 'Sequence initiated' : 'Idle',
-      meta: stepMeta('sequence', ''),
-    },
-    {
-      id: 'build' as const,
-      label: 'Build',
-      status: statusTone(buildStatus),
-      summary: buildStatus?.state === 'running' ? 'Build running' : statusLabel(buildStatus),
-      meta: formatDuration(buildStatus?.startedAt, buildStatus?.finishedAt) || '—',
-    },
-    {
-      id: 'tests' as const,
-      label: 'Tests',
-      status: statusTone(testStatus),
-      summary: testSummary,
-      meta: formatDuration(testStatus?.startedAt, testStatus?.finishedAt) || '—',
-    },
-    {
-      id: 'deploy' as const,
-      label: 'Deploy',
-      status: statusTone(deployStatus),
-      summary: deployStatus?.state === 'running' ? 'Deploy running' : statusLabel(deployStatus),
-      meta: formatDuration(deployStatus?.startedAt, deployStatus?.finishedAt) || '—',
-    },
-  ].sort((a, b) => nodeOrder.indexOf(a.id) - nodeOrder.indexOf(b.id));
 
   useEffect(() => {
     if (!executionFocus) return;
@@ -1984,6 +2085,25 @@ const App: React.FC = () => {
     const timer = window.setTimeout(() => setExecutionFocus(null), 1500);
     return () => window.clearTimeout(timer);
   }, [executionFocus, buildStatus, testStatus, deployStatus]);
+
+  // Close menus on click-outside or Escape
+  useEffect(() => {
+    if (!activeMenu) return;
+    const handleClick = (e: MouseEvent) => {
+      if (menuBarRef.current && !menuBarRef.current.contains(e.target as Node)) {
+        setActiveMenu(null);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveMenu(null);
+    };
+    document.addEventListener('mousedown', handleClick);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClick);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [activeMenu]);
 
   const refreshGit = async () => {
     const status = await forge.gitStatus();
@@ -2075,28 +2195,76 @@ const App: React.FC = () => {
   }
 
   return (
-    <div className={`app ui-mode-${uiMode} ${modeTransition ? 'mode-transition' : ''}`}>
+    <div className={`app ui-mode-${uiMode} ${modeTransition ? `mode-transition mode-to-${transitionTarget}` : ''}`}>
       <header className={`top-bar ${uiMode === 'ide' ? 'ide' : ''}`}>
         <div className="top-left">
-          <button className="brand" onClick={toggleUiMode} title={uiMode === 'ide' ? 'Return to Live System' : 'Switch to IDE Mode'}>
-            <span className="brand-flame" />
+          <button className="brand" onClick={toggleUiMode} title={uiMode === 'ide' ? 'Switch to System View — see your pipeline, status, and activity at a glance' : 'Switch to Code View — edit files, terminal, and debug'}>
             <img src="/forge-transparent.svg" alt="Forge" className="brand-logo" />
             <span className="brand-name">FORGE</span>
+            <span className="mode-badge">{uiMode === 'forge' ? 'SYSTEM' : 'CODE'}</span>
           </button>
           {uiMode === 'forge' ? (
-            <nav className="top-menu">
-              {['File', 'Edit', 'Selection', 'View', 'Go', 'Execution', 'History'].map((item) => (
-                <button key={item} className="menu-item" onClick={() => openMenuCommands(item)}>
-                  {item}
-                </button>
+            <nav className="top-menu" ref={menuBarRef}>
+              {['File', 'Edit', 'Selection', 'View', 'Go', 'Execution', 'History'].map((name) => (
+                <div key={name} className="menu-trigger-wrap">
+                  <button
+                    className={`menu-item ${activeMenu === name ? 'active' : ''}`}
+                    onClick={() => handleMenuClick(name)}
+                    onMouseEnter={() => handleMenuHover(name)}
+                  >
+                    {name}
+                  </button>
+                  {activeMenu === name && menuDefinitions[name] && (
+                    <div className="menu-dropdown">
+                      {menuDefinitions[name].map((item, i) =>
+                        item.separator ? (
+                          <div key={`sep-${i}`} className="menu-separator" />
+                        ) : (
+                          <button
+                            key={item.label}
+                            className={`menu-dropdown-item ${item.disabled ? 'disabled' : ''}`}
+                            onClick={() => handleMenuItemClick(item)}
+                          >
+                            <span className="menu-dropdown-label">{item.label}</span>
+                            {item.shortcut && <span className="menu-dropdown-shortcut">{item.shortcut}</span>}
+                          </button>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
               ))}
             </nav>
           ) : (
-            <nav className="ide-toolbar">
-              {['File', 'Edit', 'View', 'Run', 'Help'].map((item) => (
-                <button key={item} className="menu-item" onClick={() => openMenuCommands(item)}>
-                  {item}
-                </button>
+            <nav className="ide-toolbar" ref={menuBarRef}>
+              {['File', 'Edit', 'Selection', 'View', 'Go', 'Run', 'Help'].map((name) => (
+                <div key={name} className="menu-trigger-wrap">
+                  <button
+                    className={`menu-item ${activeMenu === name ? 'active' : ''}`}
+                    onClick={() => handleMenuClick(name)}
+                    onMouseEnter={() => handleMenuHover(name)}
+                  >
+                    {name}
+                  </button>
+                  {activeMenu === name && menuDefinitions[name] && (
+                    <div className="menu-dropdown">
+                      {menuDefinitions[name].map((item, i) =>
+                        item.separator ? (
+                          <div key={`sep-${i}`} className="menu-separator" />
+                        ) : (
+                          <button
+                            key={item.label}
+                            className={`menu-dropdown-item ${item.disabled ? 'disabled' : ''}`}
+                            onClick={() => handleMenuItemClick(item)}
+                          >
+                            <span className="menu-dropdown-label">{item.label}</span>
+                            {item.shortcut && <span className="menu-dropdown-shortcut">{item.shortcut}</span>}
+                          </button>
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
               ))}
               <div className="ide-toolbar-actions">
                 <button className="toolbar-icon" onClick={() => runTask('build')} title="Build">
@@ -2124,7 +2292,7 @@ const App: React.FC = () => {
                 setCommandOpen(false);
               }
             }}
-            placeholder="Search..."
+            placeholder={`Search artifacts... (${modKey}+P)`}
           />
         </div>
         <div className="top-right">
@@ -2133,478 +2301,550 @@ const App: React.FC = () => {
             Open System
           </button>
           <button className="icon-btn" onClick={() => setCommandOpen(true)} aria-label="Settings">
-            CFG
+            <span className="codicon codicon-gear" />
           </button>
           <button className="icon-btn" onClick={() => handleRail('tasks')} aria-label="Notifications">
-            NTF
+            <span className="codicon codicon-bell" />
           </button>
         </div>
       </header>
 
       <div className="view-stack" ref={mainGridRef}>
-        <div className={`burn-overlay ${modeTransition ? 'active' : ''}`}>
-          <div className="burn-heat" />
-          <div className="burn-flames">
-            {Array.from({ length: 12 }).map((_, index) => (
-              <span key={`flame-${index}`} style={{ '--i': index } as React.CSSProperties} />
-            ))}
-          </div>
-          <div className="burn-embers">
-            {Array.from({ length: 24 }).map((_, index) => (
-              <span
-                key={`ember-${index}`}
-                style={{ '--i': index, '--x': `${(index * 4.2) % 100}%` } as React.CSSProperties}
-              />
-            ))}
-          </div>
+        <div className={`forge-flash ${modeTransition ? 'active' : ''}`}>
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '-60px', '--ty': '-50px', '--d': '0.1s' } as React.CSSProperties} />
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '70px', '--ty': '-35px', '--d': '0.13s' } as React.CSSProperties} />
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '-40px', '--ty': '55px', '--d': '0.16s' } as React.CSSProperties} />
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '55px', '--ty': '45px', '--d': '0.11s' } as React.CSSProperties} />
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '-80px', '--ty': '10px', '--d': '0.14s' } as React.CSSProperties} />
+          <span className="forge-spark" style={{ left: '50%', top: '50%', '--tx': '85px', '--ty': '-15px', '--d': '0.12s' } as React.CSSProperties} />
         </div>
         <div className={`forge-view ${uiMode === 'forge' ? 'active' : ''}`}>
           <main className="main-grid">
-        <aside className="activity-bar">
-          <button
-            className={`rune ${overallState}`}
-            onClick={() => handleRail('home')}
-            aria-label="Home"
-          >
-            <img src="/forge-transparent.svg" alt="Forge" />
-            {overallState === 'failed' && <span className="rune-alert" />}
-          </button>
-          <div className="rail-group">
-            <button className={`rail-btn ${activeRail === 'explorer' ? 'active' : ''}`} onClick={() => handleRail('explorer')} aria-label="Structure">
-              <span className="codicon codicon-files" />
-            </button>
-            <button className={`rail-btn ${activeRail === 'search' ? 'active' : ''}`} onClick={() => handleRail('search')} aria-label="Search">
-              <span className="codicon codicon-search" />
-            </button>
-            <button className={`rail-btn ${activeRail === 'git' ? 'active' : ''}`} onClick={() => handleRail('git')} aria-label="Source Control">
-              <span className="codicon codicon-source-control" />
-            </button>
-            <button className={`rail-btn ${activeRail === 'tasks' ? 'active' : ''}`} onClick={() => handleRail('tasks')} aria-label="Tasks">
-              <span className="codicon codicon-checklist" />
-            </button>
-            <button className={`rail-btn ${activeRail === 'debug' ? 'active' : ''}`} onClick={() => handleRail('debug')} aria-label="Debug">
-              <span className="codicon codicon-debug-alt" />
-            </button>
-            <button className={`rail-btn ${activeRail === 'terminal' ? 'active' : ''}`} onClick={() => handleRail('terminal')} aria-label="Terminal">
-              <span className="codicon codicon-terminal" />
-            </button>
-          </div>
-        </aside>
-        {showStructure && (
-          <>
-            <aside className="panel structure" ref={uiMode === 'forge' ? structureRef : undefined} style={{ width: structureWidth }}>
+            <aside className="activity-bar">
+              <button
+                className={`rune ${overallState}`}
+                onClick={() => handleRail('home')}
+                aria-label="Home"
+              >
+                <img src="/forge-transparent.svg" alt="Forge" />
+                {overallState === 'failed' && <span className="rune-alert" />}
+              </button>
+              <div className="rail-group">
+                <button className={`rail-btn ${activeRail === 'explorer' ? 'active' : ''}`} onClick={() => handleRail('explorer')} aria-label="Structure">
+                  <span className="codicon codicon-files" />
+                </button>
+                <button className={`rail-btn ${activeRail === 'search' ? 'active' : ''}`} onClick={() => handleRail('search')} aria-label="Search">
+                  <span className="codicon codicon-search" />
+                </button>
+                <button className={`rail-btn ${activeRail === 'git' ? 'active' : ''}`} onClick={() => handleRail('git')} aria-label="Source Control">
+                  <span className="codicon codicon-source-control" />
+                </button>
+                <button className={`rail-btn ${activeRail === 'tasks' ? 'active' : ''}`} onClick={() => handleRail('tasks')} aria-label="Tasks">
+                  <span className="codicon codicon-checklist" />
+                </button>
+                <button className={`rail-btn ${activeRail === 'debug' ? 'active' : ''}`} onClick={() => handleRail('debug')} aria-label="Debug">
+                  <span className="codicon codicon-debug-alt" />
+                </button>
+                <button className={`rail-btn ${activeRail === 'terminal' ? 'active' : ''}`} onClick={() => handleRail('terminal')} aria-label="Terminal">
+                  <span className="codicon codicon-terminal" />
+                </button>
+              </div>
+            </aside>
+            {showStructure && (
+              <>
+                <aside className="panel structure" ref={uiMode === 'forge' ? structureRef : undefined} style={{ width: structureWidth }}>
                   <div className="panel-header">
                     <span>STRUCTURE</span>
                     <span className={`status-pill ${overallState}`}>{overallLabel}</span>
                   </div>
-              <div className="panel-section">
-                <div className="structure-group">
-                  <div className="section-label">System</div>
-                  <div className="structure-item primary">
-                    <span className="dot" />
-                    <span className="file-name">{workspaceName}</span>
-                  </div>
-                  {branchLabel && <div className="structure-meta">Branch: {branchLabel}</div>}
-                  <div className="structure-meta">{stackLabel}</div>
-                </div>
-                <div className="structure-group">
-                  <div className="section-label">Artifacts</div>
-                  {files.length === 0 && <div className="empty">No artifacts indexed</div>}
-                  {files.length > 0 && (
-                    <div className="file-list compact">
-                      {files.slice(0, 20).map((file) => {
-                        const displayPath = toRelativePath(file);
-                        const isActive = activePath ? toRelativePath(activePath) === displayPath : false;
-                        return (
-                          <button
-                            key={file}
-                            className={`file-item ${isActive ? 'active' : ''}`}
-                            onClick={() => openFile(file)}
-                          >
-                            <span className={`file-icon ${getFileIconClass(file)}`}></span>
-                            <span className="file-name">{displayPath}</span>
-                          </button>
-                        );
-                      })}
+                  <div className="panel-section">
+                    <div className="structure-group">
+                      <div className="section-label">System</div>
+                      <div className="structure-item primary">
+                        <span className="dot" />
+                        <span className="file-name">{workspaceName}</span>
+                      </div>
+                      {branchLabel && <div className="structure-meta">Branch: {branchLabel}</div>}
+                      <div className="structure-meta">{stackLabel}</div>
                     </div>
-                  )}
-                  {gitStatus.length > 0 && (
-                    <div className="structure-meta">
-                      Working tree: {gitStatus.length} change{gitStatus.length !== 1 ? 's' : ''} / New: {newChangesCount}
+                    <div className="structure-group">
+                      <div className="section-label">Artifacts</div>
+                      {files.length === 0 && <div className="empty">No artifacts indexed</div>}
+                      {files.length > 0 && (
+                        <div className="file-list compact">
+                          {files.slice(0, 20).map((file) => {
+                            const displayPath = toRelativePath(file);
+                            const isActive = activePath ? toRelativePath(activePath) === displayPath : false;
+                            return (
+                              <button
+                                key={file}
+                                className={`file-item ${isActive ? 'active' : ''}`}
+                                onClick={() => openFile(file)}
+                              >
+                                <span className={`file-icon ${getFileIconClass(file)}`}></span>
+                                <span className="file-name">{displayPath}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                      {gitStatus.length > 0 && (
+                        <div className="structure-meta">
+                          Working tree: {gitStatus.length} change{gitStatus.length !== 1 ? 's' : ''} / New: {newChangesCount}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                <div className="structure-group">
-                  <div className="section-label">Execution</div>
-                  <div className={`structure-item ${statusTone(buildStatus)}`}>
-                    Build: {statusLabel(buildStatus)}
-                  </div>
-                  <div className={`structure-item ${statusTone(testStatus)}`}>
-                    Tests: {statusLabel(testStatus)}
-                  </div>
-                  <div className={`structure-item ${statusTone(deployStatus)}`}>
-                    Deploy: {statusLabel(deployStatus)}
-                  </div>
-                </div>
-                <div className="structure-group">
-                  <div className="section-label">Extensions</div>
-                  {extensions.length === 0 && <div className="structure-meta">No extensions installed</div>}
-                  {extensions.map((ext) => (
-                    <div key={ext.id} className="structure-item">
-                      {ext.name} <span className="muted">v{ext.version}</span>
+                    <div className="structure-group">
+                      <div className="section-label">Execution</div>
+                      <div className={`structure-item ${statusTone(buildStatus)}`}>
+                        Build: {statusLabel(buildStatus)}
+                      </div>
+                      <div className={`structure-item ${statusTone(testStatus)}`}>
+                        Tests: {statusLabel(testStatus)}
+                      </div>
+                      <div className={`structure-item ${statusTone(deployStatus)}`}>
+                        Deploy: {statusLabel(deployStatus)}
+                      </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-              <div className="panel-actions">
-                <div className="section-label">Execution</div>
-                <button className="ghost" onClick={() => dismissWelcome(true)}>
-                  Open System
-                </button>
-                <button className="ghost" onClick={() => runTask('build')} disabled={!taskByGroup.get('build')}>
-                  Execute Build
-                </button>
-                <button className="ghost" onClick={() => runTask('test')} disabled={!taskByGroup.get('test')}>
-                  Execute Tests
-                </button>
-                <button className="ghost" onClick={() => runTask('deploy')} disabled={!taskByGroup.get('deploy')}>
-                  Execute Deploy
-                </button>
-              </div>
-            </aside>
-            <div
-              className={`panel-resizer ${draggingPanel === 'structure' ? 'dragging' : ''}`}
-              onMouseDown={(event) => {
-                event.preventDefault();
-                setDraggingPanel('structure');
-              }}
-            />
-          </>
-        )}
-
-        <section className="center">
-          {showWelcome && (
-            <div className="welcome-overlay">
-              <div className="welcome-card">
-                <div className="welcome-badge">Forge Live System</div>
-                <div className="welcome-title">Run and understand your system.</div>
-                <div className="welcome-subtitle">
-                  Forge is a time-aware execution canvas. Start by opening a system and running an execution.
-                </div>
-                <div className="welcome-steps">
-                  <div className="welcome-step">
-                    <span className="welcome-step-label">1</span>
-                    <div>
-                      <div className="welcome-step-title">Open a system</div>
-                      <div className="welcome-step-body">Pick a workspace to populate artifacts, tasks, and state.</div>
+                    <div className="structure-group">
+                      <div className="section-label">Extensions</div>
+                      {extensions.length === 0 && <div className="structure-meta">No extensions installed</div>}
+                      {extensions.map((ext) => (
+                        <div key={ext.id} className="structure-item">
+                          {ext.name} <span className="muted">v{ext.version}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                  <div className="welcome-step">
-                    <span className="welcome-step-label">2</span>
-                    <div>
-                      <div className="welcome-step-title">Trigger execution</div>
-                      <div className="welcome-step-body">Use BUILD, TEST, or DEPLOY to light up the timeline.</div>
-                    </div>
+                  <div className="panel-actions">
+                    <div className="section-label">Execution</div>
+                    <button className="ghost" onClick={() => dismissWelcome(true)}>
+                      Open System
+                    </button>
+                    <button className="ghost" onClick={() => runTask('build')} disabled={!taskByGroup.get('build')}>
+                      Execute Build
+                    </button>
+                    <button className="ghost" onClick={() => runTask('test')} disabled={!taskByGroup.get('test')}>
+                      Execute Tests
+                    </button>
+                    <button className="ghost" onClick={() => runTask('deploy')} disabled={!taskByGroup.get('deploy')}>
+                      Execute Deploy
+                    </button>
                   </div>
-                  <div className="welcome-step">
-                    <span className="welcome-step-label">3</span>
-                    <div>
-                      <div className="welcome-step-title">Inspect artifacts</div>
-                      <div className="welcome-step-body">Follow narrative chains instead of hunting files.</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="welcome-actions">
-                  <button className="ghost" onClick={() => dismissWelcome(true)}>Open System</button>
-                  <button className="ghost" onClick={() => dismissWelcome(false)}>Enter Live System</button>
-                </div>
-              </div>
-            </div>
-          )}
-          <div className={`home ${executionFocus ? `execution-${executionFocus}` : ''}`}>
-            <div className="system-top">
-              <div className="system-title">
-                <span className={`system-state-dot ${overallState}`} />
-                <div>
-                  <div className="system-name">{workspaceName}</div>
-                  <div className="system-stack">{stackLabel}</div>
-                </div>
-              </div>
-              <div className="system-meta">
-                {branchLabel && <div className="system-meta-item">Branch: <span className="mono">{branchLabel}</span></div>}
-                {lastCommitLabel && <div className="system-meta-item">Last commit: {lastCommitLabel}</div>}
-                <div className="system-meta-item">Artifacts: {files.length}</div>
-                <div className="system-meta-item">Changes: {gitStatus.length}</div>
-              </div>
-              <div className="system-status">
-                <div className="system-status-label">System</div>
-                <div className={`system-status-pill ${overallState}`}>{overallLabel}</div>
-              </div>
-            </div>
-
-            <div className="repl-timeline">
-              <div className="repl-timeline-line" />
-              <div className="repl-timeline-scrub">
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={scrubValue}
-                  onMouseDown={() => setIsScrubbing(true)}
-                  onMouseUp={() => setIsScrubbing(false)}
-                  onChange={(event) => setScrubValue(Number(event.target.value))}
-                />
-                <div className="repl-timeline-dot" style={{ left: `${scrubValue}%` }} />
-                <div className="repl-timeline-label">{scrubLabel}</div>
-              </div>
-              <div className="repl-signals">
-                {visibleSignals.map((signal) => (
-                  <button
-                    key={signal.id}
-                    className="repl-signal"
-                    style={{ left: `${signal.position}%` }}
-                    onClick={() => setScrubValue(signal.position)}
-                    title={signal.label}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <div className="repl-nodes">
-              {replNodes.map((node) => (
+                </aside>
                 <div
-                  key={node.id}
-                  className={`repl-node ${node.status} ${expandedNode === node.id ? 'expanded' : ''} ${focusedNode === node.id ? 'focused' : ''}`}
-                  draggable
-                  onDragStart={() => { dragNodeRef.current = node.id; }}
-                  onDragEnd={() => { dragNodeRef.current = null; }}
-                  onDragOver={(event) => {
+                  className={`panel-resizer ${draggingPanel === 'structure' ? 'dragging' : ''}`}
+                  onMouseDown={(event) => {
                     event.preventDefault();
-                    event.dataTransfer.dropEffect = 'move';
+                    setDraggingPanel('structure');
                   }}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    const source = dragNodeRef.current;
-                    if (!source || source === node.id) return;
-                    setNodeOrder((current) => {
-                      const next = current.filter((id) => id !== source);
-                      const targetIndex = next.indexOf(node.id);
-                      next.splice(targetIndex, 0, source);
-                      return next;
-                    });
-                  }}
-                  onClick={() => {
-                    setFocusedNode(node.id);
-                    setExpandedNode((current) => (current === node.id ? null : node.id));
-                  }}
-                >
-                  <div className="repl-node-header">
-                    <div className="repl-node-title">
-                      <span className="repl-node-ring" />
-                      {node.label}
+                />
+              </>
+            )}
+
+            <section className="center">
+              {showWelcome && (
+                <div className="welcome-overlay">
+                  <div className="welcome-card">
+                    <div className="welcome-badge">Forge Live System</div>
+                    <div className="welcome-title">Run and understand your system.</div>
+                    <div className="welcome-subtitle">
+                      Forge is a time-aware execution canvas. Start by opening a system and running an execution.
                     </div>
-                    <div className="repl-node-meta">{node.meta}</div>
-                  </div>
-                  <div className="repl-node-summary">{node.summary}</div>
-                  <div className={`repl-node-indicator ${node.status}`}>
-                    <span />
-                  </div>
-                  {expandedNode === node.id && (
-                    <div className="repl-node-body">
-                      <div className="repl-node-signal">
-                        <div className="repl-node-signal-label">Scrubbed state</div>
-                        <div className="repl-node-signal-value">
-                          {node.id === scrubPhase ? 'Focused on this step' : `Context: ${scrubPhase}`}
+                    <div className="welcome-steps">
+                      <div className="welcome-step">
+                        <span className="welcome-step-label">1</span>
+                        <div>
+                          <div className="welcome-step-title">Open a system</div>
+                          <div className="welcome-step-body">Pick a workspace to populate artifacts, tasks, and state.</div>
                         </div>
                       </div>
-                      {node.id === 'tests' && (
-                        <>
+                      <div className="welcome-step">
+                        <span className="welcome-step-label">2</span>
+                        <div>
+                          <div className="welcome-step-title">Trigger execution</div>
+                          <div className="welcome-step-body">Use BUILD, TEST, or DEPLOY to light up the timeline.</div>
+                        </div>
+                      </div>
+                      <div className="welcome-step">
+                        <span className="welcome-step-label">3</span>
+                        <div>
+                          <div className="welcome-step-title">Inspect artifacts</div>
+                          <div className="welcome-step-body">Follow narrative chains instead of hunting files.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="welcome-actions">
+                      <button className="ghost" onClick={() => dismissWelcome(true)}>Open System</button>
+                      <button className="ghost" onClick={() => dismissWelcome(false)}>Enter Live System</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div className={`home ${executionFocus ? `execution-${executionFocus}` : ''}`}>
+                <div className="system-top">
+                  <div className="system-title">
+                    <span className={`system-state-dot ${overallState}`} />
+                    <div>
+                      <div className="system-name">{workspaceName}</div>
+                      <div className="system-stack">{stackLabel}</div>
+                    </div>
+                  </div>
+                  <div className="system-meta">
+                    {branchLabel && <div className="system-meta-item">Branch: <span className="mono">{branchLabel}</span></div>}
+                    {lastCommitLabel && <div className="system-meta-item">Last commit: {lastCommitLabel}</div>}
+                    <div className="system-meta-item">Artifacts: {files.length}</div>
+                    <div className="system-meta-item">Changes: {gitStatus.length}</div>
+                  </div>
+                  <div className="system-status">
+                    <div className="system-status-label">System</div>
+                    <div className={`system-status-pill ${overallState}`}>{overallLabel}</div>
+                  </div>
+                </div>
+
+                <div className="home-pipeline">
+                  <div className="pipeline-header">
+                    <div className="pipeline-header-left">
+                      <div className="pipeline-dots"><span /><span /><span /></div>
+                      PIPELINE
+                    </div>
+                    <div className="pipeline-header-right">
+                      <span className="pipeline-status">{overallLabel}</span>
+                    </div>
+                  </div>
+                  <div className={`pipeline-spine ${overallState !== 'idle' ? 'executed' : ''}`}>
+                    <div className="pipeline-line" />
+                    {pipelineStages.map((stage) => (
+                      <button
+                        key={stage.id}
+                        className={`pipeline-node ${stage.tone} ${focusedNode === stage.id ? 'active' : ''}`}
+                        onClick={() => {
+                          setFocusedNode(stage.id as typeof focusedNode);
+                          setExpandedNode((current) => (current === stage.id ? null : stage.id as typeof focusedNode));
+                        }}
+                      >
+                        <div className="pipeline-node-dot" />
+                        <div className="pipeline-node-label">{stage.label}</div>
+                        <div className="system-node-meta">{stage.meta}</div>
+                      </button>
+                    ))}
+                  </div>
+                  {!hasWiredPipeline && <div className="repl-empty">No pipeline configured</div>}
+                </div>
+
+                <div className="system-grid">
+                  <div className="system-card activity">
+                    <div className="system-card-header">Activity</div>
+                    <div className="system-activity-list">
+                      {taskStatuses.slice(0, 4).map((status) => (
+                        <button
+                          key={status.id}
+                          className="system-activity-item"
+                          onClick={() => {
+                            setSelectedTaskId(status.id);
+                            setBottomTab('tasks');
+                            setBottomPanelOpen(true);
+                          }}
+                        >
+                          <div className={`system-activity-dot ${status.state}`} />
+                          <div>
+                            <div className="system-activity-title">{status.label}</div>
+                            <div className="system-activity-meta">
+                              {status.state} {formatDuration(status.startedAt, status.finishedAt) && `· ${formatDuration(status.startedAt, status.finishedAt)}`}
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                      {gitStatus.slice(0, 3).map((entry) => (
+                        <button
+                          key={entry.path}
+                          className="system-activity-item"
+                          onClick={() => {
+                            openGitDiff(entry.path, 'working');
+                            setActiveRail('git');
+                            setBottomTab('git');
+                          }}
+                        >
+                          <div className="system-activity-dot warning" />
+                          <div>
+                            <div className="system-activity-title">{entry.path}</div>
+                            <div className="system-activity-meta">{entry.status}</div>
+                          </div>
+                        </button>
+                      ))}
+                      {taskStatuses.length === 0 && gitStatus.length === 0 && (
+                        <div className="empty">No recent activity</div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className={`system-card focus ${expandedNode ? '' : ''}`}>
+                    <div className="system-card-header">
+                      {focusedNode.toUpperCase()}
+                      <span className="card-meta">
+                        {focusedNode === 'sequence' && (sequenceState === 'success' ? 'Initiated' : 'Idle')}
+                        {focusedNode === 'build' && statusMeta(buildStatus)}
+                        {focusedNode === 'tests' && statusMeta(testStatus)}
+                        {focusedNode === 'deploy' && statusMeta(deployStatus)}
+                      </span>
+                    </div>
+
+                    <div className="state-details">
+                      <div className={`state-row ${focusedNode}`}>
+                        <span>State</span>
+                        <span className="mono">
+                          {focusedNode === 'sequence' && sequenceState}
+                          {focusedNode === 'build' && statusLabel(buildStatus)}
+                          {focusedNode === 'tests' && statusLabel(testStatus)}
+                          {focusedNode === 'deploy' && statusLabel(deployStatus)}
+                        </span>
+                      </div>
+                      {focusedNode === 'tests' && (
+                        <div className="state-row tests">
+                          <span>Diagnostics</span>
+                          <span className="mono">{diagnostics.length} issue{diagnostics.length !== 1 ? 's' : ''}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {focusedNode === 'tests' && (
+                      <>
+                        {diagnostics.length > 0 ? (
                           <div className="repl-node-list">
-                            {(diagnostics.length > 0 ? diagnostics.slice(0, 3) : [
-                              { file: 'tests/payment.spec.ts', line: 54, message: 'Timeout waiting for refund' },
-                              { file: 'tests/checkout.spec.ts', line: 21, message: 'Selector not found' },
-                            ]).map((item, index) => (
+                            {diagnostics.slice(0, 4).map((item, index) => (
                               <button
                                 key={`${item.file}-${item.line}-${index}`}
                                 className="repl-node-item"
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  openFile(item.file, item.line);
-                                }}
+                                onClick={() => openFile(item.file, item.line)}
                               >
                                 {toRelativePath(item.file)}:{item.line} · {item.message}
                               </button>
                             ))}
                           </div>
-                          <div className="repl-node-actions">
-                            <button className="ghost" onClick={(event) => { event.stopPropagation(); setTestExpanded((current) => !current); }}>
-                              {testExpanded ? 'Collapse Output' : 'Inspect Output'}
-                            </button>
-                            <button className="ghost" onClick={(event) => { event.stopPropagation(); runTask('test'); }} disabled={!taskByGroup.get('test')}>
-                              Rerun Failed Tests
-                            </button>
-                          </div>
-                        </>
-                      )}
-                      {node.id !== 'tests' && (
+                        ) : (
+                          <div className="empty">Run tests to see diagnostics</div>
+                        )}
                         <div className="repl-node-actions">
-                          <button className="ghost" onClick={(event) => { event.stopPropagation(); runTask(node.id === 'build' ? 'build' : node.id === 'deploy' ? 'deploy' : 'build'); }}>
-                            Execute {node.label}
+                          <button className="ghost" onClick={() => {
+                            setTestExpanded((current) => !current);
+                            setBottomTab('tasks');
+                            setBottomPanelOpen(true);
+                          }}>
+                            {testExpanded ? 'Collapse Output' : 'Inspect Output'}
                           </button>
+                          <button className="ghost" onClick={() => runTask('test')} disabled={!taskByGroup.get('test')}>
+                            Run Tests
+                          </button>
+                        </div>
+                      </>
+                    )}
+
+                    {focusedNode === 'build' && (
+                      <div className="repl-node-actions">
+                        <button className="ghost" onClick={() => runTask('build')} disabled={!taskByGroup.get('build')}>
+                          Execute Build
+                        </button>
+                      </div>
+                    )}
+
+                    {focusedNode === 'deploy' && (
+                      <div className="repl-node-actions">
+                        <button className="ghost" onClick={() => runTask('deploy')} disabled={!taskByGroup.get('deploy')}>
+                          Execute Deploy
+                        </button>
+                      </div>
+                    )}
+
+                    {focusedNode === 'sequence' && (
+                      <div className="repl-node-actions">
+                        <button className="ghost" onClick={() => {
+                          runTask('build');
+                          runTask('test');
+                        }} disabled={!taskByGroup.get('build') && !taskByGroup.get('test')}>
+                          Run Full Sequence
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="repl-timeline">
+                  <div className="repl-timeline-line" />
+                  <div className="repl-timeline-scrub">
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={scrubValue}
+                      onMouseDown={() => setIsScrubbing(true)}
+                      onMouseUp={() => setIsScrubbing(false)}
+                      onChange={(event) => setScrubValue(Number(event.target.value))}
+                    />
+                    <div className="repl-timeline-dot" style={{ left: `${scrubValue}%` }} />
+                    <div className="repl-timeline-label">{scrubLabel}</div>
+                  </div>
+                  <div className="repl-signals">
+                    {visibleSignals.map((signal) => (
+                      <button
+                        key={signal.id}
+                        className="repl-signal"
+                        style={{ left: `${signal.position}%` }}
+                        onClick={() => setScrubValue(signal.position)}
+                        title={signal.label}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div
+                ref={drawerRef}
+                className={`details-drawer ${drawerOpen ? 'open' : ''} ${drawerExpanded ? 'expanded' : ''}`}
+                style={drawerStyle}
+              >
+                <div className="drawer-drag" onMouseDown={startDrawerDrag} onDoubleClick={toggleDrawerExpanded}>
+                  <div className="drawer-title">DETAILS</div>
+                  <div className="drawer-grip" />
+                  <div className="drawer-actions">
+                    <button
+                      className="panel-icon"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleDrawerExpanded();
+                      }}
+                      onMouseDown={(event) => event.stopPropagation()}
+                      title={drawerExpanded ? 'Restore' : 'Expand'}
+                    >
+                      <span className={`codicon ${drawerExpanded ? 'codicon-screen-normal' : 'codicon-screen-full'}`} />
+                    </button>
+                    <button
+                      className="panel-close"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setActiveRail('home');
+                      }}
+                      onMouseDown={(event) => event.stopPropagation()}
+                      title="Close"
+                    >
+                      <span className="codicon codicon-close" />
+                    </button>
+                  </div>
+                </div>
+                <div className={`editor-split ${splitMode}`}>
+                  {renderEditorPane('primary', activePath, activeTab)}
+                  {splitMode !== 'single' && renderEditorPane('secondary', secondaryPath, secondaryTab)}
+                </div>
+                {renderBottomPanel()}
+                <div
+                  className="drawer-resize"
+                  onMouseDown={startDrawerResize}
+                  title="Resize"
+                />
+              </div>
+            </section>
+
+            {showArtifacts && (
+              <>
+                <div
+                  className={`panel-resizer ${draggingPanel === 'artifacts' ? 'dragging' : ''}`}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    setDraggingPanel('artifacts');
+                  }}
+                />
+                <aside className="panel artifacts" ref={uiMode === 'forge' ? artifactsRef : undefined} style={{ width: artifactsWidth }}>
+                  <div className="panel-header">
+                    <span>ARTIFACTS</span>
+                  </div>
+                  <div className="panel-section">
+                    <div className="structure-group">
+                      <div className="section-label">Narratives</div>
+                      {diagnostics.length === 0 && pendingChanges.length === 0 && (snapshot?.recentFiles ?? []).length === 0 && (
+                        <div className="empty">No active artifact narrative</div>
+                      )}
+                      {diagnostics.length > 0 && (
+                        <div className="artifact-chain">
+                          <div className="artifact-title">Test Failure</div>
+                          <div className="artifact-step">Generated logs</div>
+                          <button
+                            className="artifact-link"
+                            onClick={() => {
+                              setBottomTab('tasks');
+                              setActiveRail('tasks');
+                            }}
+                          >
+                            Inspect execution output
+                          </button>
+                          <div className="artifact-step">Impacted artifacts</div>
+                          <div className="artifact-list">
+                            {diagnostics.slice(0, 2).map((item, index) => (
+                              <button
+                                key={`${item.file}-${item.line}-${index}`}
+                                className="artifact-link"
+                                onClick={() => openFile(item.file, item.line, item.column)}
+                              >
+                                {toRelativePath(item.file)}:{item.line}
+                              </button>
+                            ))}
+                          </div>
+                          <div className="artifact-step muted">Suggested fix</div>
+                          <div className="artifact-muted">Awaiting Forgers</div>
+                        </div>
+                      )}
+                      {pendingChanges.length > 0 && (
+                        <div className="artifact-chain">
+                          <div className="artifact-title">Pending Change</div>
+                          <div className="artifact-step">Diff generated</div>
+                          <button
+                            className="artifact-link"
+                            onClick={() => {
+                              openGitDiff(pendingChanges[0].path, 'working');
+                              setActiveRail('git');
+                              setBottomTab('git');
+                            }}
+                          >
+                            Open diff for {pendingChanges[0].path}
+                          </button>
+                          <div className="artifact-step">Impacted artifacts</div>
+                          <div className="artifact-list">
+                            {pendingChanges.slice(0, 2).map((entry) => (
+                              <button
+                                key={entry.path}
+                                className="artifact-link"
+                                onClick={() => openFile(entry.path)}
+                              >
+                                {entry.path}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {(snapshot?.recentFiles ?? []).length > 0 && (
+                        <div className="artifact-chain">
+                          <div className="artifact-title">Recent Artifact</div>
+                          <div className="artifact-step">Touched recently</div>
+                          {(snapshot?.recentFiles ?? []).slice(0, 2).map((file) => (
+                            <button
+                              key={file.path}
+                              className="artifact-link"
+                              onClick={() => openFile(file.path)}
+                            >
+                              {toRelativePath(file.path)} · {formatAge(file.modifiedUnix)}
+                            </button>
+                          ))}
                         </div>
                       )}
                     </div>
-                  )}
-                </div>
-              ))}
-              {!hasWiredPipeline && <div className="repl-empty">No pipeline configured</div>}
-            </div>
-          </div>
-          <div
-            ref={drawerRef}
-            className={`details-drawer ${drawerOpen ? 'open' : ''} ${drawerExpanded ? 'expanded' : ''}`}
-            style={drawerStyle}
-          >
-            <div className="drawer-drag" onMouseDown={startDrawerDrag} onDoubleClick={toggleDrawerExpanded}>
-              <div className="drawer-title">DETAILS</div>
-              <div className="drawer-grip" />
-              <div className="drawer-actions">
-                <button
-                  className="panel-icon"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    toggleDrawerExpanded();
-                  }}
-                  onMouseDown={(event) => event.stopPropagation()}
-                  title={drawerExpanded ? 'Restore' : 'Expand'}
-                >
-                  {drawerExpanded ? 'RST' : 'EXT'}
-                </button>
-                <button
-                  className="panel-close"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setActiveRail('home');
-                  }}
-                  onMouseDown={(event) => event.stopPropagation()}
-                  title="Close"
-                >
-                  x
-                </button>
-              </div>
-            </div>
-            <div className={`editor-split ${splitMode}`}>
-              {renderEditorPane('primary', activePath, activeTab)}
-              {splitMode !== 'single' && renderEditorPane('secondary', secondaryPath, secondaryTab)}
-            </div>
-          {renderBottomPanel()}
-            <div
-              className="drawer-resize"
-              onMouseDown={startDrawerResize}
-              title="Resize"
-            />
-          </div>
-        </section>
-
-        {showArtifacts && (
-          <>
-            <div
-              className={`panel-resizer ${draggingPanel === 'artifacts' ? 'dragging' : ''}`}
-              onMouseDown={(event) => {
-                event.preventDefault();
-                setDraggingPanel('artifacts');
-              }}
-            />
-            <aside className="panel artifacts" ref={uiMode === 'forge' ? artifactsRef : undefined} style={{ width: artifactsWidth }}>
-          <div className="panel-header">
-            <span>ARTIFACTS</span>
-          </div>
-          <div className="panel-section">
-            <div className="structure-group">
-              <div className="section-label">Narratives</div>
-              {diagnostics.length === 0 && pendingChanges.length === 0 && (snapshot?.recentFiles ?? []).length === 0 && (
-                <div className="empty">No active artifact narrative</div>
-              )}
-              {diagnostics.length > 0 && (
-                <div className="artifact-chain">
-                  <div className="artifact-title">Test Failure</div>
-                  <div className="artifact-step">Generated logs</div>
-                  <button
-                    className="artifact-link"
-                    onClick={() => {
-                      setBottomTab('tasks');
-                      setActiveRail('tasks');
-                    }}
-                  >
-                    Inspect execution output
-                  </button>
-                  <div className="artifact-step">Impacted artifacts</div>
-                  <div className="artifact-list">
-                    {diagnostics.slice(0, 2).map((item, index) => (
-                      <button
-                        key={`${item.file}-${item.line}-${index}`}
-                        className="artifact-link"
-                        onClick={() => openFile(item.file, item.line, item.column)}
-                      >
-                        {toRelativePath(item.file)}:{item.line}
-                      </button>
-                    ))}
                   </div>
-                  <div className="artifact-step muted">Suggested fix</div>
-                  <div className="artifact-muted">Awaiting Forgers</div>
-                </div>
-              )}
-              {pendingChanges.length > 0 && (
-                <div className="artifact-chain">
-                  <div className="artifact-title">Pending Change</div>
-                  <div className="artifact-step">Diff generated</div>
-                  <button
-                    className="artifact-link"
-                    onClick={() => {
-                      openGitDiff(pendingChanges[0].path, 'working');
-                      setActiveRail('git');
-                      setBottomTab('git');
-                    }}
-                  >
-                    Open diff for {pendingChanges[0].path}
-                  </button>
-                  <div className="artifact-step">Impacted artifacts</div>
-                  <div className="artifact-list">
-                    {pendingChanges.slice(0, 2).map((entry) => (
-                      <button
-                        key={entry.path}
-                        className="artifact-link"
-                        onClick={() => openFile(entry.path)}
-                      >
-                        {entry.path}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {(snapshot?.recentFiles ?? []).length > 0 && (
-                <div className="artifact-chain">
-                  <div className="artifact-title">Recent Artifact</div>
-                  <div className="artifact-step">Touched recently</div>
-                  {(snapshot?.recentFiles ?? []).slice(0, 2).map((file) => (
-                    <button
-                      key={file.path}
-                      className="artifact-link"
-                      onClick={() => openFile(file.path)}
-                    >
-                      {toRelativePath(file.path)} · {formatAge(file.modifiedUnix)}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-            </aside>
-          </>
-        )}
+                </aside>
+              </>
+            )}
           </main>
 
           <footer className="actions-dock">
+            <div className="dock-left">
+              <span className={`status-pill ${overallState}`}>{overallLabel}</span>
+              {branchLabel && <span className="dock-pill">{branchLabel}</span>}
+            </div>
             <div className="dock-center">
               <button
                 className={`dock-btn ${statusTone(buildStatus)}`}
@@ -2633,6 +2873,10 @@ const App: React.FC = () => {
               >
                 FORGERS
               </button>
+            </div>
+            <div className="dock-right">
+              <span className="dock-pill">{files.length} artifacts</span>
+              {gitStatus.length > 0 && <span className="dock-pill">{gitStatus.length} changes</span>}
             </div>
           </footer>
         </div>
@@ -2707,15 +2951,17 @@ const App: React.FC = () => {
               </div>
               {renderBottomPanel()}
             </div>
-            
+
           </div>
           <footer className="ide-statusbar">
             <div className="ide-status-left">
-              <span className="status-pill">{overallLabel}</span>
+              <span className={`status-pill ${overallState}`}>{overallLabel}</span>
               <span className="status-pill mono">{workspaceName}</span>
+              {branchLabel && <span className="status-pill mono"><span className="codicon codicon-git-branch" /> {branchLabel}</span>}
             </div>
             <div className="ide-status-right">
-              {branchLabel && <span className="status-pill mono">{branchLabel}</span>}
+              {activePath && <span className="status-pill mono">{toRelativePath(activePath)}</span>}
+              <span className="status-pill mono">{files.length} files</span>
             </div>
           </footer>
         </div>
